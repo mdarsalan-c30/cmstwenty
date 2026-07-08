@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MiniMines — Master Process Map</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  @page { size: A4 landscape; margin: 12mm 14mm; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 9pt;
+    line-height: 1.4;
+    color: #111;
+    padding: 15mm 14mm;
+    background: white;
+  }
+
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #111;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #111;
+  }
+
+  .header .subtitle {
+    font-size: 9pt;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #111;
+    margin: 16px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #bbb;
+    page-break-after: avoid;
+  }
+
+  .flow-section {
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+
+  .diagram-container {
+    overflow: auto;
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0;
+  }
+
+  .diagram-container.compact {
+    min-height: 220px;
+  }
+
+  .mermaid {
+    width: 100%;
+    text-align: center;
+  }
+
+  .mermaid svg {
+    height: auto !important;
+    min-height: 200px;
+  }
+
+  .flow-desc {
+    font-size: 8.5pt;
+    color: #666;
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+
+  .page-break { page-break-before: always; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 8.5pt;
+  }
+
+  th {
+    background: #333;
+    color: white;
+    padding: 5px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  tr:nth-child(even) td { background: #f5f5f5; }
+
+  .footer {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #ccc;
+    font-size: 7pt;
+    color: #999;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Master Process Map</h1>
+  <div class="subtitle">MiniMines Cleantech Solutions Pvt. Ltd. &nbsp;|&nbsp; 14 May 2026</div>
+</div>
+
+<!-- FLOW 1: End-to-End Overview -->
+<div class="flow-section">
+<h2>1. End-to-End Value Chain</h2>
+<p class="flow-desc">How material flows through MiniMines from vendor to customer, with every department touchpoint.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph LR
+    A["Vendor / Supplier"] -->|"PO + Advance Payment"| B["Purchase &\nProcurement"]
+    B -->|"In-transit info,\nDocs, Arrival dates"| C["Stores &\nLogistics"]
+    A -->|"Truck + Material"| C
+    C -->|"Material issued\nvia MRS"| D["SPOKE\nMechanical Processing"]
+    D -->|"Black Mass bags\n+ By-products"| C
+    C -->|"Black Mass\nfrom FG Store"| E["P-HUB\nChemical Processing"]
+    E -->|"Mineral Salts\nSealed + COA"| C
+    D & E -->|"Samples at\nevery stage"| F["QA / QC\nTesting Lab"]
+    F -->|"COA issued\nPass / Fail"| D & E & C
+    C -->|"FG Stock\navailable"| G["Sales &\nBusiness Dev"]
+    G -->|"Sales Orders\nInvoice requests"| H["Accounts &\nFinance"]
+    H -->|"Invoice + E-Way\nBill + Compliance"| I["Export / Domestic\nCustomer"]
+    B & G -->|"Payment requests\nAdvance collection"| H
+    H -->|"Payments\nprocessed"| A
+</pre>
+</div>
+</div>
+
+<!-- FLOW 2: Battery Procurement -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>2. Battery Procurement & Receiving</h2>
+<p class="flow-desc">Purchase → Accounts → Stores coordination for battery scrap procurement.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "PURCHASE DEPARTMENT"
+        P1["Identify need\nVendor sourcing"]
+        P2["Create Purchase Request\nChemistry, Spec, Qty, Rate,\nPayment Terms"]
+        P3["PR Approval by HOD\nLME price justification\nCost vs Proposed rate"]
+        P4["Generate Material PO\n+ Transport PO\n(service PO for transporter)"]
+        P5["Release advance\npayment request"]
+        P6["Track in-transit\n14 docs: Invoice, E-Way,\nDC, LR, Weight Slip, Photos"]
+        P7["Vendor-side weighment\nGross weight capture"]
+    end
+
+    subgraph "ACCOUNTS"
+        A1["Process advance\npayment to vendor"]
+        A2["Book Purchase Invoice\nGST input credit"]
+        A3["Landed Cost Voucher\nAllocate transport cost\nto material valuation"]
+    end
+
+    subgraph "STORES & LOGISTICS"
+        S1["Receive in-transit\nnotification from Purchase"]
+        S2["Gate Entry\nSecurity: inward number,\ndocument verification"]
+        S3["External Weighment\nTare → Gross → Net weight\nWeight slip uploaded"]
+        S4["Unloading at\ndesignated dock"]
+        S5{"Weight vs Invoice\n±5% tolerance?"}
+        S6["Generate GRN\nwithin 24 hours\n22 data columns"]
+        S7["Material enters\nstock inventory"]
+        S8["Escalate to\nPurchase / BD\nfor resolution"]
+    end
+
+    P1 --> P2 --> P3
+    P3 -->|"Approved"| P4
+    P3 -->|"Rejected"| P1
+    P4 --> P5
+    P5 --> A1
+    P4 --> P6
+    P6 --> P7
+
+    P4 -->|"PO + arrival info"| S1
+    P7 -->|"Truck dispatched"| S2
+    S2 --> S3 --> S4 --> S5
+    S5 -->|"Within tolerance"| S6
+    S5 -->|"Outside tolerance"| S8
+    S8 -->|"Accept / Reject\n/ Debit Note"| S6
+    S6 --> S7
+    S7 --> A2
+    A2 --> A3
+</pre>
+</div>
+</div>
+
+<!-- FLOW 3: General Procurement -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>3. General (Non-Battery) Procurement</h2>
+<p class="flow-desc">RFQ-based procurement for chemicals, consumables, and services.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "PURCHASE"
+        GP1["Material Request\nfrom any department"]
+        GP2["Request for Quotation\nto multiple vendors"]
+        GP3["Technical Bid Evaluation\n+ Commercial Bid Evaluation\nMulti-vendor comparison"]
+        GP4["PO Generation\nto selected vendor"]
+    end
+
+    subgraph "STORES"
+        GS1["Receive material\nat facility"]
+        GS2["Send to Holding /\nQC Warehouse"]
+        GS3{"QC Approved?\nSpec match + remarks"}
+        GS4["Transfer to\nMain Store"]
+        GS5["Return / Reject\nto vendor"]
+    end
+
+    subgraph "QA/QC"
+        GQ1["Inspect against\nPO specifications"]
+        GQ2["Approve / Reject\n+ remarks"]
+    end
+
+    subgraph "REQUESTING DEPARTMENT"
+        GD1["User verifies\nmaterial received"]
+    end
+
+    GP1 --> GP2 --> GP3 --> GP4
+    GP4 -->|"Truck arrives"| GS1
+    GS1 --> GS2
+    GS2 --> GQ1
+    GQ1 --> GQ2
+    GQ2 -->|"Approved"| GS3
+    GQ2 -->|"Rejected"| GS5
+    GS3 -->|"Accepted"| GS4
+    GS2 --> GD1
+    GD1 -->|"Confirmation"| GS3
+</pre>
+</div>
+</div>
+
+<!-- FLOW 4: SPOKE Production -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>4. SPOKE — Mechanical Production</h2>
+<p class="flow-desc">Two parallel teams: Team 1 (Dismantling) and Team 2 (Crushing), with QA/QC gate before FG stores.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "STORES"
+        ST1["Receive MRS\nfrom SPOKE"]
+        ST2["Issue material\nspecific bags/batches"]
+        ST3["Receive by-products\nCasing, Nickel, Al,\nPlastic, Wire"]
+        ST4["Receive sorted cells\nEOL + Second Life"]
+        ST5["Receive sealed FG bags\nBlack Mass A and B"]
+        ST6["Issue EOL cells\nfor processing\n(second MRS)"]
+        ST7["Mass balance check\ninput vs outputs ±5%"]
+    end
+
+    subgraph "SPOKE — TEAM 1: Dismantling"
+        T1A["Receive battery\npacks / modules"]
+        T1B["Dismantling\nDay/Night shifts\n50-piece batches"]
+        T1C["Separate outputs:\nCasing | Nickel | Al |\nPlastic | Wire | Cells"]
+        T1D["Weigh each\noutput type"]
+        T1E["Cell Testing\nand Segregation"]
+        T1F{"Cell viable?"}
+        T1G["End of Life\naccumulate for\ndischarge"]
+        T1H["Second Life\ngrade by voltage:\n3.2V+ | 2.9-3.2V | 2.7-2.9V"]
+    end
+
+    subgraph "SPOKE — TEAM 2: Crushing"
+        T2A["Receive EOL cells\nfrom stores"]
+        T2B["Discharging\n8-12 hours per batch\ntimer-based monitoring"]
+        T2C["Drying\nstart/end time tracked"]
+        T2F["Mechanical Crushing\n3.5-5 ton capacity\nper batch"]
+        T2G["Outputs:\nBM-A ~55-58% | BM-B ~3-5%\nIron | Al&Cu | Plastic | Mixture"]
+        T2H["Weigh and bag each output\nUnique codes:\nMM/BM/LCO/Bag-XX"]
+        T2I["Take sample from\neach BM bag"]
+    end
+
+    subgraph "QA/QC"
+        Q1["Receive BM samples\nLog: source, batch,\nbag, date"]
+        Q2["ICP Testing\nCo%, Ni%, Li%,\nMn%, Moisture%"]
+        Q3{"Pass / Fail?"}
+        Q4["Generate COA\nper bag"]
+        Q5["Reject\nreprocess or blend"]
+    end
+
+    ST1 --> ST2
+    ST2 -->|"Packs / Modules"| T1A
+    T1A --> T1B --> T1C --> T1D
+    T1D -->|"By-products"| ST3
+    T1C --> T1E --> T1F
+    T1F -->|"EOL"| T1G
+    T1F -->|"Second Life"| T1H
+    T1G -->|"Return to stores"| ST4
+    T1H -->|"Return to stores"| ST4
+    ST3 & ST4 --> ST7
+
+    ST6 -->|"EOL cells"| T2A
+    T2A --> T2B --> T2C --> T2F
+    T2F --> T2G --> T2H --> T2I
+
+    T2I -->|"Samples"| Q1
+    Q1 --> Q2 --> Q3
+    Q3 -->|"Pass"| Q4
+    Q3 -->|"Fail"| Q5
+    Q4 -->|"COA issued"| T2H
+    T2H -->|"Sealed bags + COA"| ST5
+</pre>
+</div>
+</div>
+
+<!-- FLOW 5: P-HUB Chemical Production -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>5. P-HUB — Chemical Production</h2>
+<p class="flow-desc">Sequential hydrometallurgical processing with branching outputs. QA/QC samples taken at every stage.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "STORES"
+        PS1["Issue Black Mass\nfrom FG Store\nwith COA, bag-level"]
+        PS2["Receive finished\nmineral salts\nsealed with COA"]
+        PS3["Issue chemicals\nand reagents:\nH2SO4, H2O2, NaOH,\nNa2CO3, DM Water"]
+    end
+
+    subgraph "P-HUB PROCESSING"
+        PH1["Material Receipt\nVerify COA, weigh,\nlog bag codes"]
+        PH2["LEACHING\nBM 225kg + H2SO4 97.5\n+ H2O2 66 + Water 700\n→ Graphite Cake + Liquor"]
+        PH3["RE-PULPING\nGraphite Wet Cake\nreprocessed"]
+        PH4["GRAPHITE WASHING\n→ DRYING\n→ Anode Material FG"]
+        PH5["ACF REMOVAL\nLeach Liquor + NaOH\n+ Na2CO3 + Na2S\n→ PLS Liquid + ACF Cake"]
+        PH6["ACF WASHING → DRYING\n→ ACF Powder FG"]
+        PH7["MANGANESE SX\nPLS Liquid + Acids + NaOH\n→ MnSO4 Soln + Na2SO4\n+ Raffinate-C"]
+        PH8["Mn PRECIPITATION\n→ WASHING → DRYING\n→ MnCO3 / MnSO4 FG"]
+        PH9["COBALT SX\nRaffinate-C + Acids\n→ CoSO4 Soln + Na2SO4\n+ Raffinate-N"]
+        PH10["Co CRYSTALLIZATION\n→ CoSO4 crystals FG"]
+        PH11["Ni PRECIPITATION\nRaffinate-N\n→ WASHING → DRYING\n→ NiCO3 / NiSO4 FG"]
+        PH12["Li PRECIPITATION\nLi2SO4 from filtrate\n→ WASHING → DRYING\n→ Li2CO3 FG"]
+        PH13["Na2SO4 CRYSTALLIZATION\nNa2SO4 from Mn SX + Co SX\n→ Sodium Sulphate FG"]
+    end
+
+    subgraph "QA/QC"
+        PQ1["ICP sample taken\nat each stage"]
+        PQ2["Stage-wise COA\nissued"]
+        PQ3["Final product COA\nbefore FG transfer"]
+    end
+
+    PS1 --> PH1
+    PS3 -.->|"Reagent supply\nthroughout"| PH2 & PH5 & PH7 & PH9
+    PH1 --> PH2
+
+    PH2 -->|"Graphite Wet Cake"| PH3 --> PH4
+    PH2 -->|"Leach Liquor"| PH5
+    PH5 -->|"ACF Wet Cake"| PH6
+    PH5 -->|"PLS Liquid"| PH7
+    PH7 -->|"MnSO4 Solution"| PH8
+    PH7 -->|"Raffinate-C"| PH9
+    PH9 -->|"CoSO4 Solution"| PH10
+    PH9 -->|"Raffinate-N"| PH11
+    PH11 -.->|"Li2SO4 in filtrate"| PH12
+    PH7 & PH9 -->|"Na2SO4 solution"| PH13
+
+    PH2 & PH5 & PH7 & PH9 -->|"Samples"| PQ1
+    PQ1 --> PQ2
+    PH4 & PH6 & PH8 & PH10 & PH11 & PH12 & PH13 -->|"Final samples"| PQ3
+    PQ3 -->|"Sealed + COA"| PS2
+</pre>
+</div>
+</div>
+
+<!-- FLOW 6: Export Sales -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>6. Export Sales</h2>
+<p class="flow-desc">Multi-department coordination: Sales → Stores → QA/QC → Accounts → External parties.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "SALES / BD"
+        EX1["Umbrella Agreement\n6-month contract\nqty, rate formula"]
+        EX2["Sales Order\nagainst contract\nspecific quantity"]
+        EX3["Proforma Invoice\nfor advance\npayment collection"]
+        EX4["Export Process\nDocument created"]
+        EX5["Vessel Booking\nshipping line, dates"]
+        EX6["Container Booking\nDraft → Confirmed\nwith container number"]
+        EX7["Coordinate third-party\ninspection scheduling"]
+        EX8["Prepare 8+ declaration docs:\nEVD, FEMA, SCOMET, HSN,\nPacking Note, Labels,\nWrite-up, E-Way Bill"]
+    end
+
+    subgraph "STORES & LOGISTICS"
+        ES1["Check FG availability\nBlack Mass bags with COA"]
+        ES2["Select bags by\nCOA spec: Co%, Ni%,\nmoisture"]
+        ES3["Move material to\nprocessing area\n1 day before shipment"]
+        ES4["Order Packing\nbag weights, pallets,\nseal numbers, container position"]
+        ES5["Generate Packing Note\nformat MM/LGS/PN/___\n+ print bag labels A4"]
+        ES7["Load container\nfinal external weighment\nlock and seal"]
+    end
+
+    subgraph "QA/QC"
+        EQ1["Verify COA for\nselected bags"]
+        EQ2["Third-party sampling\nand sealing"]
+    end
+
+    subgraph "ACCOUNTS"
+        EA1["Collect advance\npayment from buyer"]
+        EA2["Commercial Invoice\nUSD: COA × LME × Qty\nICEGATE exchange rate"]
+        EA3["EXIM Invoice\n+ E-Invoice\n+ E-Way Bill"]
+        EA5["Process DBK and\nRoDTEP claims"]
+    end
+
+    subgraph "EXTERNAL PARTIES"
+        EE1["CHA\nCustoms House Agent"]
+        EE3["Third-Party\nInspector"]
+        EE4["Customs / Port\nShipping Bill / BL"]
+    end
+
+    EX1 --> EX2 --> EX3
+    EX3 --> EA1
+    EX2 -->|"What stock available?"| ES1
+    ES1 -->|"Available bags + COA"| EX4
+    EX4 --> EX5 --> EX6
+
+    EX6 -->|"Container confirmed"| ES3
+    ES3 --> ES2
+    ES2 --> EQ1
+    EX7 --> EE3
+    EE3 --> EQ2
+
+    EQ1 & EQ2 --> ES4
+    ES4 --> ES5
+    ES5 --> ES7
+
+    EX8 --> EE1
+    ES7 -->|"Container sealed"| EA2
+    EA2 --> EA3
+    EA3 --> EE4
+    EE1 --> EE4
+    EE4 -->|"Shipping Bill issued"| EA5
+</pre>
+</div>
+</div>
+
+<!-- FLOW 7: Domestic Sales -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>7. Domestic Sales</h2>
+<p class="flow-desc">Simpler flow but supports multi-item orders (aluminum + iron + copper + plastic in one truck).</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "SALES / BD"
+        DS1["Buyer inquiry\nwhat material, how much"]
+        DS2["Sales request\nrate negotiation"]
+        DS3["Admin / HOD\napproval"]
+        DS4["Material marked\nbooked-for-sale\nin inventory"]
+    end
+
+    subgraph "STORES & LOGISTICS"
+        DST1["Identify available material\nmay be multiple items:\nAl, Iron, Cu, Plastic, BM"]
+        DST2["Buyer vehicle arrives\nat facility"]
+        DST3["Vehicle weighment\ntare weight"]
+        DST4["Bag-wise weighment\nand loading\nmultiple item types possible"]
+        DST5["Vehicle weighment\ngross weight"]
+        DST6["Net weight\ncalculation"]
+    end
+
+    subgraph "ACCOUNTS"
+        DA1["Prepare Invoice\nand Delivery Challan"]
+        DA2["Payment\nverification"]
+        DA3{"Payment\nconfirmed?"}
+        DA4["Release vehicle\ngate-out clearance"]
+    end
+
+    DS1 --> DS2 --> DS3
+    DS3 -->|"Approved"| DS4
+    DS4 --> DST1
+    DST1 -->|"Confirm availability"| DS4
+    DST2 --> DST3 --> DST4 --> DST5 --> DST6
+    DST6 --> DA1 --> DA2 --> DA3
+    DA3 -->|"Yes"| DA4
+    DA3 -->|"No"| DA2
+</pre>
+</div>
+</div>
+
+<!-- FLOW 8: QA/QC Cross-Cutting -->
+<div class="flow-section">
+<h2>8. QA/QC — Cross-Department Interactions</h2>
+<p class="flow-desc">Single QA/QC engineer serves as quality gatekeeper for every production, stores, and sales process.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "REQUESTING DEPARTMENTS"
+        RD1["SPOKE: BM bag sample\nafter crushing"]
+        RD2["P-HUB: Stage-wise sample\nafter each chemical step"]
+        RD3["P-HUB: Final product\nsample before FG transfer"]
+        RD4["Stores: Non-battery\nreceipt inspection"]
+        RD5["Sales: Pre-export\nmoisture / ICP recheck"]
+    end
+
+    subgraph "QA/QC LAB"
+        QQ1["Receive sample\nlog: source, batch,\nbag, date"]
+        QQ2["Acknowledge receipt\nset expected ETA"]
+        QQ3["Execute tests\nICP, moisture,\npurity, composition"]
+        QQ4{"Pass / Fail?"}
+        QQ5["Generate COA\nparameters, values,\npass/fail determination"]
+        QQ6["Rejection report\nreason and\nrecommended action"]
+        QQ7["Track consumables\nused per test"]
+    end
+
+    subgraph "ACTIONS ON RESULT"
+        AR1["SPOKE: Seal bag\ntransfer to FG stores"]
+        AR2["P-HUB: Proceed\nto next stage"]
+        AR3["P-HUB: Package\nfinal product → FG"]
+        AR4["Stores: Accept\ninto main store"]
+        AR5["Sales: Clear for\nexport shipment"]
+        AR6["Reprocess / Blend\nor Hold"]
+    end
+
+    RD1 & RD2 & RD3 & RD4 & RD5 --> QQ1
+    QQ1 --> QQ2 --> QQ3 --> QQ4
+    QQ4 -->|"Pass"| QQ5
+    QQ4 -->|"Fail"| QQ6
+
+    QQ5 -->|"From SPOKE"| AR1
+    QQ5 -->|"Stage-wise"| AR2
+    QQ5 -->|"Final product"| AR3
+    QQ5 -->|"Non-battery"| AR4
+    QQ5 -->|"Export recheck"| AR5
+    QQ6 --> AR6
+
+    QQ3 --> QQ7
+</pre>
+</div>
+</div>
+
+<!-- FLOW 9: Accounts Cross-Cutting -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>9. Accounts & Finance — Cross-Cutting Triggers</h2>
+<p class="flow-desc">Finance is triggered by events across procurement, production, and sales departments.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    subgraph "PURCHASE-SIDE TRIGGERS"
+        FP1["PO approved\n→ advance payment request"]
+        FP2["GRN completed\n→ Purchase Invoice booking"]
+        FP3["Transport PO received\n→ Landed Cost Voucher"]
+        FP4["Weight discrepancy\n→ Debit Note"]
+    end
+
+    subgraph "PRODUCTION-SIDE TRIGGERS"
+        FM1["Cost center allocation\nDismantling, Spoke,\nP-Hub, N-Hub, R&D"]
+        FM2["Workstation costing\nlabor, machine, power"]
+        FM3["By-product valuation\niron, aluminum, copper,\nplastic"]
+        FM4["Finished goods costing\nBlack Mass, mineral salts"]
+    end
+
+    subgraph "SALES-SIDE TRIGGERS"
+        FS1["PI raised\n→ collect advance"]
+        FS2["Shipment completed\n→ Commercial Invoice USD"]
+        FS3["E-Invoice +\nE-Way Bill generated"]
+        FS4["Customs clearance\n→ DBK / RoDTEP claim"]
+        FS5["Domestic sale\n→ GST invoice"]
+    end
+
+    subgraph "ACCOUNTS PROCESSING"
+        FA1["Process payments\nbank, cash, UPI"]
+        FA2["Book invoices\nGST input/output credits"]
+        FA3["Allocate landed costs\ntransport → material"]
+        FA4["Track cost centers\nmonthly allocation"]
+        FA5["Generate sales invoices\nINR and USD"]
+        FA6["Foreign exchange\nICEGATE rate"]
+        FA7["Statutory compliance\nGST returns, TDS, TCS"]
+        FA8["Government credits\nEPR at zero cost"]
+        FA9["Receivables tracking\naged receivable reports"]
+        FA10["Monthly closing\nand reporting"]
+    end
+
+    FP1 --> FA1
+    FP2 --> FA2
+    FP3 --> FA3
+    FP4 --> FA2
+
+    FM1 & FM2 & FM3 & FM4 --> FA4
+
+    FS1 --> FA1
+    FS2 --> FA5 --> FA6
+    FS3 --> FA7
+    FS4 --> FA8
+    FS5 --> FA5
+    FA5 --> FA9
+    FA1 & FA2 & FA3 & FA4 & FA7 & FA8 & FA9 --> FA10
+</pre>
+</div>
+</div>
+
+<!-- FLOW 10: Cross-Department Interaction Map -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>10. Cross-Department Interaction Map</h2>
+<p class="flow-desc">Which departments interact and what information flows between them.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    PURCHASE["Purchase &\nProcurement"]
+    STORES["Stores &\nLogistics"]
+    SPOKE["SPOKE\nMechanical Processing"]
+    PHUB["P-HUB\nChemical Processing"]
+    NHUB["N-HUB\nExpansion"]
+    QAQC["QA / QC\nTesting Lab"]
+    SALES["Sales &\nBusiness Development"]
+    ACCOUNTS["Accounts &\nFinance"]
+    HR["HR"]
+    RND["R&D"]
+    CEO["CEO Office\nFounders / Directors"]
+
+    PURCHASE -->|"PO info, arrival dates,\ndocs, vendor details"| STORES
+    PURCHASE -->|"Payment requests,\ninvoices"| ACCOUNTS
+    STORES -->|"Material issued\nvia MRS"| SPOKE
+    STORES -->|"Black Mass issued\nvia MRS"| PHUB
+    SPOKE -->|"By-products +\nFG bags"| STORES
+    PHUB -->|"Finished mineral\nsalts"| STORES
+    SPOKE -->|"BM samples\nafter crushing"| QAQC
+    PHUB -->|"Stage + final\nsamples"| QAQC
+    QAQC -->|"COA: pass/fail\nresults"| SPOKE & PHUB & STORES
+    STORES -->|"FG stock\navailability"| SALES
+    SALES -->|"Packing orders,\nshipment schedule"| STORES
+    SALES -->|"Invoice requests,\nadvance collection"| ACCOUNTS
+    ACCOUNTS -->|"Payment\nconfirmation"| PURCHASE & SALES
+    CEO -->|"Approvals,\noverrides"| PURCHASE & SALES & ACCOUNTS
+    HR -->|"Shift schedules,\nheadcount"| SPOKE & PHUB
+    RND -->|"Cell parameters,\nprocess improvements"| SPOKE & PHUB
+    STORES -->|"Non-battery\nQC request"| QAQC
+    SALES -->|"Pre-export\nrecheck"| QAQC
+    NHUB -->|"Products\n(to be documented)"| STORES
+    STORES -->|"Material\n(to be documented)"| NHUB
+</pre>
+</div>
+</div>
+
+<!-- Gap Summary -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>11. Gap Summary — What Needs to Be Resolved Through Interviews</h2>
+<table>
+  <tr><th>Area</th><th>What's Missing</th><th>Priority</th></tr>
+  <tr><td>Batch Tracking</td><td>How outputs are attributed to inputs when mixed during discharge/crushing</td><td>CRITICAL</td></tr>
+  <tr><td>N-Hub / G-Hub</td><td>Entire process — completely undocumented</td><td>CRITICAL</td></tr>
+  <tr><td>COA Format</td><td>What exactly is tested, parameters, thresholds, template format</td><td>CRITICAL</td></tr>
+  <tr><td>Costing</td><td>Black Mass cost calculation; by-product valuation formula</td><td>CRITICAL</td></tr>
+  <tr><td>General Procurement</td><td>Detailed step-by-step flow (only high-level exists)</td><td>HIGH</td></tr>
+  <tr><td>Domestic Sales</td><td>Complete flow, mixed-item pricing, documentation</td><td>HIGH</td></tr>
+  <tr><td>Export Pricing</td><td>Exact COA × LME formula for rate calculation</td><td>HIGH</td></tr>
+  <tr><td>Communication</td><td>How departments notify each other (phone/WhatsApp/system/walk-over)</td><td>HIGH</td></tr>
+  <tr><td>Decision Authority</td><td>Who can override/escalate at each step</td><td>HIGH</td></tr>
+  <tr><td>Shift Handoffs</td><td>How information passes between Day/Night shifts</td><td>MEDIUM</td></tr>
+  <tr><td>Warehouse Layout</td><td>Physical zones, rack system, location tracking</td><td>MEDIUM</td></tr>
+  <tr><td>R&D Processes</td><td>Entire workflow and production interaction</td><td>MEDIUM</td></tr>
+  <tr><td>HR Processes</td><td>Attendance, payroll, leave — all undocumented</td><td>MEDIUM</td></tr>
+</table>
+</div>
+
+<div class="footer">
+  Master Process Map v1.0 &nbsp;|&nbsp; 14 May 2026
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#e8e8e8',
+      primaryTextColor: '#111111',
+      primaryBorderColor: '#555555',
+      lineColor: '#444444',
+      secondaryColor: '#f0f0f0',
+      tertiaryColor: '#f5f5f5',
+      nodeBorder: '#555555',
+      mainBkg: '#e8e8e8',
+      clusterBkg: '#f5f5f5',
+      clusterBorder: '#999999',
+      titleColor: '#111111',
+      edgeLabelBackground: '#ffffff',
+      fontSize: '11px',
+      fontFamily: 'Inter, sans-serif'
+    },
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      nodeSpacing: 50,
+      rankSpacing: 60,
+      padding: 15,
+      useMaxWidth: false
+    }
+  });
+</script>
+
+</body>
+</html>

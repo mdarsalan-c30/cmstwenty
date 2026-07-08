@@ -1,0 +1,134 @@
+MiniMines ERPNext — Purchase Module — Implementation Checklist,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11
+,,,,,,,,,,,
+#,Section,Task / Process Step,Sub-task / Detail,Issue / Observation,Issue Resolved,Issue Identified Date ,Issue Resolved Date,Notes / Comments (Wahni),Notes / Comments (MiniMines),Status,Remarks
+  ▸  1. General Purchase — Material Request,,,,,,,,,,,
+1,General MR,Material Request creation,Any department user can raise a Material Request (MR) in ERPNext,"MAT-MR-2026-00023 submitted; 500 Kg H2SO4, Purchase type, Stores-MC,Department field needs to be added, No free text field for Description, HSN field was not seen. QI is not configured.
+No filed to differenciate between battery and non Battery items",—,,,"1.The department field is a autofetch option , which will only be updated when we setup the user permissions.
+2. The description and HSN code fields are available inside the item table
+3. QI is to be configured inside the item master. and this will be reflected while you doing the purchase receipt
+4. Battery items is specified inside the item master itself. and the same can be showing inside the item table",Check the possibility on doing QI at the time of Purchase receipt. by mentioning the same in MR. because the QI only be done for new supplier in specific time,Task assigned,WORKING
+2,General MR,User department field,Requesting department is captured and mandatory in the MR form,"No user dept. specification field in material request, Does it happen automatically.",—,,,This will be handled once we have implemented the workflow. we will provide different role for different department people,,User permission works are in progress,"Not Working
+Department field is absent"
+3,General MR,Employee / role field,Employee name and role (designation) are captured in the MR,No employee role specification in material request,—,,,There won't be any seperate field to show the employee details. and audit tracks are based on the user provided . and user can also be mapped to employee itself,,we can include the worklow based employee fetch details in the system. that is created by and approved by details can be added in these documents . only one condition is you have to map the users to employee to fullfill this functionality,"Not Working
+No employee, designation, or requestor fields found"
+4,General MR,Item Category & Group,"Item Category and Item Group are well-defined, hierarchical, and selectable from MR form",Item Category/Group not well defined — structure needs to be set up,—,,,"Based on the data provided from your end , we will be updating the item group",,,"Not Working
+category and group are not correctly shown"
+5,General MR,Item description & specs,Detailed item description and technical specifications can be entered or referenced from item master,No Field to specify for battery,—,,,Fields are available inside the item table to add the description of item and also battery specifications,,Battery specification fields to be added inside the item master,WORKING
+6,General MR,Quantity & UoM,Quantity and unit of measure (UoM) are mandatory fields and correctly configured per item,,—,,,,,,WORKING
+7,General MR,Required/expected delivery date,Required date field present in MR; used downstream for delivery delay notifications,"No delivery date notification configuration found, no alerts raised by system",—,,,Notifications will be enabled based on the data provided by now,,,
+8,General MR,Justification / reason field,A free-text justification/reason field is present for the purchase request,Justifiaction and reason field is not present,—,,,"You can use the comment section in the document to update the justifications or reasons, which can be used for future tracking and reference.
+",,,Working
+9,General MR,Document attachment on MR,"Supporting documents (specs, approvals, references) can be attached to the MR","A free attachment section is configured, no fixed documents or names of docs needed configured",—,,,There is no such functionality available in this. you can use the attachment option in this document,,,Working
+10,General MR,MR linked to Sales Order / Work Order,MR can optionally reference a Sales Order or Work Order for traceability,Department field missing on MR form,—,,,Need clarification,,,
+11,General MR,HSN code on item,HSN codes are populated in item master for all new items,HSN codes missing for new and most-used items; need to be filled,—,,,The HSN Code can be updated from your end inside the item master,,,Working
+12,General MR,HSN code on MR line,HSN code auto-fetches from item master into MR line items,,—,,,,,,Working
+13,General MR,Quality Inspection Template linked,Quality Inspection Template is linked to items requiring QC on receipt (Priority 2),Quality Template yet to be created,—,,,Quality inspection wont be available on MR. it can be created at the time of purchase receipt(if it is configured inside the item master),,,
+  ▸  2. General Purchase — Approval Workflow,,,,,,,,,,,
+14,MR Approval,Approval workflow triggered on MR submission,"On submission of MR, approval workflow is automatically triggered and routed to the correct approver","Routed to correct person's account, but done via configuring specific person's name not by position of user",—,,,This is the standard workflow in ERPNEXT. that the workflows are enabled based user role and under specified conditions,,,
+15,MR Approval,Role-based approval routing,"Approval routing is configured by role — specific roles/designations are assigned as approvers, not open to all users",Role levels not defined — currently anyone is able to approve,—,,,Role based workflow we received now. we will configure and update the same,,,
+16,MR Approval,Multi-level approval (amount / category based),"Approval can have multiple levels depending on purchase value or material category (e.g., HOD → Finance for high-value items)",No levelled approval flow exists,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+17,MR Approval,Approval notification to approver,Email/system notification sent to approver when MR is submitted for approval,,—,,,Email is not configured in UAT. will configure the same,,,
+18,MR Approval,Rejection notification with reason,"If MR is rejected, requester receives notification with rejection reason entered by approver",,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+19,MR Approval,Approved MR proceeds to RFQ,Only after approval is the MR available to procurement for RFQ generation; unapproved MRs are blocked,Unapproved MR worked for RFQ generation ,—,,,RFQ cannot be created from unapproved MR,,,
+20,MR Approval,Approval audit trail,All approval actions (approve/reject/comment) are logged with timestamp and user,Workflow submitted; no role-based routing; any user can approve,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+  ▸  3. General Purchase — RFQ & Supplier Quotation,,,,,,,,,,,
+21,RFQ & Quotation,RFQ generated from approved MR,"Request for Quotation (RFQ) is created directly from an approved MR, carrying over item details",Can be created directly from MR through connections tab,—,,,,,,Working
+22,RFQ & Quotation,Supplier categorisation by material type,Suppliers are tagged/categorised by the type of material they supply; RFQ auto-populates the relevant supplier list,Item creation has supplier list option.,—,,,,,,Working
+23,RFQ & Quotation,RFQ sent to multiple suppliers,RFQ can be sent to multiple categorised suppliers simultaneously via email from ERPNext,Automatic external e-mailing not working ,—,,,Email is not configured in UAT. will configure the same,,,
+24,RFQ & Quotation,RFQ email notification works,Email delivery of RFQ to supplier is tested and confirmed working,"RFQ accepted with zero suppliers; no mandatory supplier, Email is untested ",—,,,Email is not configured in UAT. will configure the same,,,
+25,RFQ & Quotation,Supplier quotation entry in system,Supplier quotations received can be entered/updated against the RFQ in ERPNext,Zero-price SQ accepted; no price validation,—,,,Currently there is no validation,,,
+26,RFQ & Quotation,Technical Bid Evaluation (TBE) template,TBE template is configured with evaluation criteria; criteria are unique per item type,Not configured ,—,,,Need clarification,,,"Not Working
+Technical bid template is missing"
+27,RFQ & Quotation,Commercial Bid Evaluation (CBE) template,"CBE template is configured to compare pricing, payment terms, and delivery timelines across suppliers",Not configured ,—,,,Need clarification,,,"Not Working
+Commercial bid template is missing"
+28,RFQ & Quotation,TBE/CBE done before vendor registration,System flow enforces TBE and CBE evaluation before the vendor registration process begins for that PO,Not configured ,—,,,Need clarification,,,"Not Working
+Technical & Commercial bid templates are missing"
+29,RFQ & Quotation,Side-by-side quotation comparison,Quotation comparison view shows all supplier quotes side by side for easy evaluation,"No comparison available, workflow wunder progress.
+",—,,,Need clarification,,,"Not Working
+Quotation comprasion is missing"
+30,RFQ & Quotation,Vendor priority order output,"After comparison, a ranked vendor priority list can be generated and sent to HOD for approval",3 Step fail and 1 step pass,—,,,Supplier quotation comparision report is available in the system. ,,,Working
+31,RFQ & Quotation,HOD approval of selected quotation,Department head approves the chosen vendor and quotation before PO is generated,,—,,,,,,
+32,RFQ & Quotation,Agreements attached to transactions,Supplier agreements/contracts can be attached to the quotation or PO for reference,Works under attachments option,—,,,,,,Working
+  ▸  4. General Purchase — Purchase Order (PO),,,,,,,,,,,
+33,General PO,PO generated from approved quotation,"Purchase Order is created from the approved supplier quotation, carrying forward all item and pricing details","PO created from Loba Chemie SQ; items + rates auto-populated, GST Treatment settings were not saved for items and didn't automatically calculate 18% GST.  
+ Print Format not contained in one A4 page.",—,,,Item tax percentage need to updated inside the item. then only the item will calculate the gst,,,Working
+34,General PO,PO blocked for unregistered vendor,System prevents PO generation if the vendor's registration is not complete and approved,,—,,,,,,Working
+35,General PO,Bypass option for unregistered vendor PO,A bypass option exists to raise PO for an unregistered vendor; bypass triggers a separate approval workflow,No bypass approval flow exists,—,,,For specified user have the permission to solve the issue,,,"Not working
+No bypass filed"
+36,General PO,PO references original MR,PO is traceable back to the originating Material Request for audit purposes,No overdue/delay notification configured for Purchase Orders. Only Workflow_state Chnage is triggered,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+37,General PO,PO standard fields complete,"All standard fields present: item, qty, rate, delivery date, payment terms, billing address, shipping address",,—,,,,,,Working
+38,General PO,Different naming series per purchase category,"General purchase POs and battery purchase POs have separate naming series (e.g., PO-GEN- vs PO-BAT-)",,—,,,,,,"Not Working
+No seperate naming series for different PO's"
+39,General PO,Delivery date tracked for delay notification,PO delivery date is monitored; notification triggered when delivery date passes without a GRN being created,,—,,,,,,
+40,General PO,Delivery delay notification sent,Automatic notification sent to procurement and requesting team on delivery delay,No overdue/delay notification configured for Purchase Orders.,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+41,General PO,Delivery timeline update by user,Procurement team can update/reschedule the expected delivery date on the PO when supplier confirms a change,,—,,,,,,
+42,General PO,Notification on delivery date change,"When delivery date is updated, automatic notification sent to the requesting team and Stores Dept",,—,,,,,,Not Working
+43,General PO,PI received → accounts notification,"When Purchase Invoice (PI) is received and entered, an alert is triggered to the Accounts Dept to process advance payment",PO sent notification not working — needs investigation,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,Not Working
+44,General PO,Advance payment workflow from accounts,Accounts Dept receives notification and processes advance payment; payment entry is recorded against the PO,,—,,,,,,Not Working
+45,General PO,Notification to supplier and procurement after payment,"After advance payment is processed, automatic notifications sent to both supplier and procurement team",,—,,,,,,Not Working
+46,General PO,Balance payment per payment terms,Remaining payments are triggered/tracked automatically based on configured payment terms Notification for due date 3 days prior ,"Payment traking automation need verifaction, no evidance in test result",—,,,Need clarification,,,Not Working
+47,General PO,GST treatment for in-transit item sales,GST treatment rules defined for cases where items are sold while still in transit; configured in accounting setup,In-transit sale rules not found in system. SI creation requires GRN to be completed for good in transit.,—,,,Need clarification,,,Not Working
+  ▸  5. Vendor Registration ,,,,,,,,,,,
+48,Vendor Registration,Vendor registration form available,A dedicated vendor registration form (Doctype/custom form) is available and accessible to the procurement team,,—,,,,,,Working
+49,Vendor Registration,Vendor basic details entry,"Vendor name, address, GSTIN, PAN, bank details, and contact info can all be entered in the registration form",,—,,,,,,Working
+50,Vendor Registration,Vendor sub-category / type / group,"Vendors can be tagged with sub-category, type, and group for categorisation and RFQ filtering",Sub-category/Type/Group structure needs to be tested in app,—,,,,,,Working
+51,Vendor Registration,Specific document attachment fields,"Named/labelled document fields exist for each required document type (e.g., GST Certificate, PAN Card, MSME Certificate, Trade Licence)",No specific doc attachment fields — only generic attachment; specific fields for each doc type not configured,—,,,There is a template setup option is available on supplier registration for creating attachment templates. so using that you can mention the required attachments on this.,,,Working
+52,Vendor Registration,Additional/other vendor document fields,Fields for other non-standard vendor documents are also available beyond the mandatory ones,Other vendor document fields missing alongside specific ones,—,,,Any kinds of attachments needed for supplier registration can be added in the template itself,,,Working
+53,Vendor Registration,Document expiration date fields,Each uploaded document type has a corresponding expiry date field to track document validity,Data fields for document expiration dates not present,—,,,valid upto field is available,,,Working
+54,Vendor Registration,Expiry notification workflow,Automated notification is triggered before document expiry date (configurable lead time),No notification workflow configured for document expiration,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+55,Vendor Registration,Expiry notification recipients defined,"The recipient(s) of expiry notifications are defined (e.g., compliance team, vendor manager)",'To whom' for expiry notifications not defined,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+56,Vendor Registration,Approval workflow for vendor registration,Submission of vendor registration triggers an approval workflow; registration is not active until approved,No approval workflow configured for vendor registration,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+57,Vendor Registration,Approver role clearly defined,The role/designation responsible for approving vendor registrations is defined in the workflow,Who approves vendor registration (role definitions) not configured,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+58,Vendor Registration,Notification to approver on submission,Approver receives email/system notification when a new vendor registration is submitted,,—,,,,,,"Not Working
+No email is received"
+59,Vendor Registration,Notification to procurement on approval,Procurement team receives notification when a vendor registration is approved,,—,,,,,,"Not Working
+Notification id not received"
+60,Vendor Registration,Account (OC) creation automation on approval,"When vendor is approved, corresponding supplier account is automatically created in the accounts module",OC creation automation on vendor approval — needs verification,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+61,Vendor Registration,Vendor active / inactive status,Vendors can be marked active or inactive; inactive vendors are excluded from RFQ and PO creation,,—,,,,,,"Not working
+No field to mark active/inactive"
+62,Vendor Registration,Supplier quotation allowed without registration,Supplier quotation can be created and compared for an unregistered vendor (not blocked at this stage),,—,,,,,,
+63,Vendor Registration,PO blocked until registration complete,PO generation is blocked if vendor is not registered and approved; bypass workflow available for exceptions,,—,,,,,,Working
+64,Vendor Registration,Bypass approval for PO with unregistered vendor,A defined bypass approval workflow exists so a PO can be raised for an unregistered vendor with proper authorisation,No option to bypass and no approval flow configured for this case,—,,,Permissions can be given to multiple users for avoiding this dependancy,,,"Not Working 
+Reqirement not Met"
+65,Vendor Registration,Vendor registration compliance onboarding flow,Full onboarding sub-flow: Details entry → Compliance docs upload → Registration approval → Additional KYC/Info addition,,—,,,,,,Working
+  ▸  6. Battery Purchase — Material Request & Evaluation,,,,,,,,,,,
+66,Battery Purchase — MR,Battery material request can be raised,"A material request specifically for battery procurement can be initiated, distinct from general MR","MR via standard Material Request; no battery chemistry field, no battery format field, no previous purchase option.",—,,,"1. Battery specifications details will only viisble to battery items
+2. Use the duplicate functionality for duplicating a PO. or you can use the item query to check last purchase details",,,
+67,Battery Purchase — MR,Previous purchase details viewable / duplicable,"Before creating a new battery MR, procurement team can view and duplicate details from previous purchases from the same supplier",,—,,,,,,
+68,Battery Purchase — MR,Battery chemistry dropdown (LCO / NMC / LFP / LTO),"Battery chemistry field is present with dropdown options for LCO, NMC, LFP, LTO; additional chemistries can be added manually",No chemistry field; MR accepted without it.,—,,,This was not a mandatory field. the field is available inside the item table,,,
+69,Battery Purchase — MR,Battery format / type field,"Battery format is selectable: Battery Pack, Battery Module, or Individual Cells",,—,,,,,,
+70,Battery Purchase — MR,Dispatch location captured,Dispatch location (supplier's dispatch point) is a mandatory field in the battery purchase request,No dispatch location field on MR.,—,,,dispatch location is available,,,
+71,Battery Purchase — MR,Arrival location captured,Arrival location (MiniMines receiving facility) is a mandatory field in the battery purchase request,,—,,,,,,
+72,Battery Purchase — MR,Cost calculation formula implemented,The battery purchase cost calculation formula is implemented (custom Doctype or Supplier Quotation extension) — formula to be provided by MiniMines,"No cost calculation form; no variance calculation field form calculated cost vs supplier quote , no options",—,,,Cost calculations where not yet received,,,
+73,Battery Purchase — MR,Justification field for accept/reject proposal,A justification text field records whether the supplier's cost proposal was accepted or rejected and why,,—,,,,,,
+74,Battery Purchase — MR,TBE/CBE evaluation before vendor registration,"For battery purchases, Technical Bid Evaluation and Commercial Bid Evaluation are completed before vendor registration begins",No TBE/CBE doctype in standard ERPNext,—,,,Need clarification,,,
+75,Battery Purchase — MR,Government credit claim export format,Purchase data can be exported in the specific format required by government authorities for credit claim upload,,—,,,,,,
+76,Battery Purchase — MR,Bot / Non-Battery approval cycle differentiation,Approval cycle for battery vs non-battery purchases is distinct; correct routing is confirmed,No separate routing; same approval path for all MRs,—,,,There will be only one doctype for all kinds of purchases. we can provide seperate workflow for different department,,,
+77,Battery Purchase — MR,Non-Battery initial checklist,A checklist for initial non-battery procurement steps is configured and functional,No checklist doctype for battery vs non-battery,—,,,New requirement. was not communicated earlier,,,
+  ▸  7. Battery Purchase — Purchase Order & Dispatch,,,,,,,,,,,
+78,Battery PO & Dispatch,Battery PO has custom fields,"Battery PO includes additional fields: Battery Segment, Mode of Dispatch, Scope of Freight — as per the provided PO template","PO created; no battery segment/recovery rate custom fields, Mode of dispatch and Scope of freight field not configured,  & Print is not visibally fully in a single sheet",—,,,,,,
+79,Battery PO & Dispatch,Battery PO naming series distinct,Battery POs have a separate naming series from general material POs,,—,,,,,,"Not Working
+No seperate PO series for the battery purchase"
+80,Battery PO & Dispatch,Payment terms configured and PO auto-generated after approval,"Once battery cost is approved, PO is auto-generated with payment terms pre-populated",,—,,,,,,
+81,Battery PO & Dispatch,Transport Requisition generated after PO,"After PO creation, a Transport Requisition document is generated to arrange logistics",No Transport Requisition doctype in system,—,,,For transport requsition also you can use the material request,,,"Not working
+No transportation requisition "
+82,Battery PO & Dispatch,Transporter selection on requisition,Transporter can be selected from a pre-configured list on the Transport Requisition,,—,,,,,,
+83,Battery PO & Dispatch,Weight before loading recorded,Tare/gross weight at dispatch point (before loading) is recorded in the system,Weight fields not found on PO or custom doctype,—,,,Please check the shared videos for weighment procedure in purchase module,,,
+84,Battery PO & Dispatch,Weight after unloading recorded,Weight recorded at MiniMines after unloading; both values stored for traceability,,—,,,,,,
+85,Battery PO & Dispatch,Supplier invoice based on dispatch weight,Supplier's final invoice is raised based on dispatch (before-loading) weight with tolerance,,—,,,,,,
+86,Battery PO & Dispatch,Weight tolerance configurable in settings,Tolerance percentage for weight difference between dispatch and arrival is configurable in system settings,,—,,,,,,
+87,Battery PO & Dispatch,Dispatch checklist created and shared,"After dispatch, procurement team completes a dispatch checklist and shares it with Stores Dept",,—,,,,,,
+88,Battery PO & Dispatch,Google Drive integration for document management,System integrates with Google Drive to attach and manage all procurement-related documents throughout the PO lifecycle,No dispatch checklist; no Drive integration configured,—,,,Nessesary details are required for configuration,,,
+89,Battery PO & Dispatch,Arrival notification — 2 days before,Automatic notification sent to both procurement and stores teams 2 days before the expected arrival date,No arrival notification; custom arrival date field not found,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+90,Battery PO & Dispatch,User can edit expected arrival date,Procurement team can update the expected arrival date if there are delays,,—,,,,,,
+91,Battery PO & Dispatch,Re-notification on arrival date change,"When arrival date is changed, updated notification sent to all concerned parties",No arrival notification; custom arrival date field not found,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+"  ▸  8. Battery Purchase — Arrival, QC & Receipt",,,,,,,,,,,
+92,Battery Arrival & QC,Stores team notified on material arrival,"When materials arrive, Stores Dept receives a system notification to begin receiving process", No notification triggered to Purchase.,—,,,Role based workflow and notifications we received now. we will configure and update the same,,,
+93,Battery Arrival & QC,Quality Check (QC) created on arrival,A Quality Inspection/QC record is auto-created when materials arrive to verify the received items,QI created (but not automatically) and inspection done manually and submitted;,—,,,This is not automated. you have to create it manually. restrictions can be implemented to avoid stock in withoit QC,,,
+94,Battery Arrival & QC,Materials formally received after QC approval,Stock entry / GRN is only finalised after QC approval; materials not added to inventory until QC passed,,—,,,This has to be configured inside the item master,,,
+95,Battery Arrival & QC,Inventory updated on QC approval,"Upon successful QC approval, inventory is updated and the GRN is formally posted",,—,,,Restrictions can be implemented to avoid stock in without QC,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,QI generation based on the instruction received from material reques,,,,,,,,

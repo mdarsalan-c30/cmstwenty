@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MiniMines — Master Information & Material Flow Map</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  @page { size: A2 landscape; margin: 10mm 12mm; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 9pt;
+    line-height: 1.4;
+    color: #111;
+    padding: 10mm 12mm;
+    background: white;
+  }
+
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #111;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #111;
+  }
+
+  .header .subtitle {
+    font-size: 9pt;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #111;
+    margin: 14px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #bbb;
+    page-break-after: avoid;
+  }
+
+  .flow-section {
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+
+  .diagram-container {
+    overflow: auto;
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0;
+  }
+
+  .mermaid {
+    width: 100%;
+    text-align: center;
+  }
+
+  .mermaid svg {
+    height: auto !important;
+    min-height: 200px;
+  }
+
+  .flow-desc {
+    font-size: 8.5pt;
+    color: #666;
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+
+  .page-break { page-break-before: always; }
+
+  .legend-box {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin: 8px 0 12px 0;
+    font-size: 8.5pt;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-line {
+    width: 36px;
+    height: 0;
+    border-top: 3px solid #333;
+  }
+
+  .legend-line.dashed {
+    border-top: 3px dashed #c0392b;
+  }
+
+  .legend-line.thick {
+    border-top: 4px double #2980b9;
+  }
+
+  .legend-shape {
+    width: 16px;
+    height: 16px;
+    transform: rotate(45deg);
+    border: 2px solid #555;
+    background: #fff;
+    display: inline-block;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 8.5pt;
+  }
+
+  th {
+    background: #333;
+    color: white;
+    padding: 5px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  tr:nth-child(even) td { background: #f5f5f5; }
+
+  .footer {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #ccc;
+    font-size: 7pt;
+    color: #999;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Master Information & Material Flow Map</h1>
+  <div class="subtitle">MiniMines Cleantech Solutions Pvt. Ltd. &nbsp;|&nbsp; 15 May 2026 &nbsp;|&nbsp; Information origin: Sales & Business Development</div>
+</div>
+
+<div class="legend-box">
+  <div class="legend-item"><div class="legend-line"></div> <strong>Material / Physical Flow</strong> (solid)</div>
+  <div class="legend-item"><div class="legend-line dashed"></div> <strong>Information / Data Flow</strong> (dashed)</div>
+  <div class="legend-item"><div class="legend-line thick"></div> <strong>Financial / Payment Flow</strong> (double)</div>
+  <div class="legend-item"><div class="legend-shape"></div> <strong>Decision Point</strong></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 1: End-to-End Combined Overview -->
+<!-- ============================================================ -->
+<div class="flow-section">
+<h2>1. End-to-End Combined Overview — Information + Material + Financial</h2>
+<p class="flow-desc">Sales & BD originates the information that drives every department. Material flows left-to-right (vendor → customer). Information flows outward from Sales/BD. Financial flows connect accounts to all parties.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph LR
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef purchase fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef qa fill:#a29bfe,stroke:#6c5ce7,stroke-width:2px,color:#fff
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "INFORMATION ORIGIN"
+        BD["Sales &\nBusiness Dev\n(Information Origin)"]
+    end
+
+    subgraph "SUPPLY SIDE"
+        VENDOR["Vendor /\nSupplier"]
+        PURCH["Purchase &\nProcurement"]
+    end
+
+    subgraph "OPERATIONS"
+        STORES["Stores &\nLogistics"]
+        SPOKE["SPOKE\nMechanical"]
+        PHUB["P-HUB\nChemical"]
+        QAQC["QA / QC\nLab"]
+    end
+
+    subgraph "DEMAND SIDE"
+        ACCTS["Accounts &\nFinance"]
+        EXPORT["Export\nCustomer"]
+        DOMESTIC["Domestic\nCustomer"]
+    end
+
+    BD -.->|"Demand signal:\nqty, spec, timeline"| PURCH
+    BD -.->|"Stock availability\nquery"| STORES
+    BD -.->|"Buyer COA specs,\nshipment schedule"| QAQC
+    BD -.->|"PI, invoice requests,\nadvance collection"| ACCTS
+    BD -.->|"Contract, PI,\nshipment docs"| EXPORT
+    BD -.->|"Rate confirmation,\ninvoice"| DOMESTIC
+    BD -.->|"Order packing,\nFG movement"| STORES
+
+    PURCH -.->|"PO info, arrival\ndates, 14 docs"| STORES
+    PURCH ==>|"Advance payment\nrequest"| ACCTS
+    ACCTS ==>|"Payment\nprocessed"| VENDOR
+
+    VENDOR -->|"Truck +\nBattery Scrap"| STORES
+    STORES -->|"Material via\nMRS"| SPOKE
+    SPOKE -->|"Black Mass\n+ By-products"| STORES
+    STORES -->|"Black Mass\nfrom FG"| PHUB
+    PHUB -->|"Mineral Salts\nsealed"| STORES
+
+    SPOKE & PHUB -->|"Samples"| QAQC
+    QAQC -.->|"COA:\nPass / Fail"| SPOKE & PHUB & STORES
+
+    STORES -->|"FG packed\nin container"| EXPORT
+    STORES -->|"By-products\nloaded"| DOMESTIC
+
+    ACCTS ==>|"Commercial Invoice\nUSD + compliance"| EXPORT
+    ACCTS ==>|"GST Invoice\n+ DC"| DOMESTIC
+    EXPORT ==>|"Payment\nUSD wire"| ACCTS
+    DOMESTIC ==>|"Payment\nINR"| ACCTS
+
+    STORES -.->|"GRN, stock\nlevels"| ACCTS
+    STORES -.->|"FG availability\nCOA details"| BD
+
+    class BD salesbd
+    class PURCH purchase
+    class STORES stores
+    class SPOKE,PHUB prod
+    class QAQC qa
+    class ACCTS finance
+    class VENDOR,EXPORT,DOMESTIC external
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 2: Blanket Order & Contract Information Cascade -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>2. Blanket Order & Contract Information Cascade</h2>
+<p class="flow-desc">A single umbrella agreement from Sales/BD generates a cascade of information to every department. Shows how one contract creates sales orders, production signals, stock queries, advance collection, and procurement triggers.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef purchase fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px,color:#2d3436
+    classDef qa fill:#a29bfe,stroke:#6c5ce7,stroke-width:2px,color:#fff
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "SALES & BD — CONTRACT ORIGIN"
+        C1["Buyer Negotiation\nQty, Rate Formula,\nLME linkage, Duration"]
+        C2["Umbrella Agreement\n6-month contract\nItem, Qty, Rate,\nPayment Terms"]
+        C3{"Contract\nSigned?"}
+        C4["Sales Order\nSpecific qty against\ncontract commitment"]
+        C5["Proforma Invoice\nFor advance\npayment collection"]
+        C6["Stock Availability\nCheck"]
+    end
+
+    subgraph "INFORMATION CASCADE"
+        I1["Production Planning\nSignal: what product,\nhow much, by when"]
+        I2["Procurement Trigger\nRM needed to produce\ncommitted quantity"]
+        I3["QA Specification\nBuyer-specific COA\nthresholds: Co%, Ni%,\nmoisture limits"]
+        I4["Logistics Planning\nEstimated shipment\nmonths, container qty"]
+    end
+
+    subgraph "STORES"
+        ST1["Check FG inventory\nAvailable bags\nwith matching COA"]
+        ST2["Reserve / Book\nmaterial for this order"]
+    end
+
+    subgraph "PRODUCTION"
+        PR1["P-HUB schedules\nprocessing for\nrequired mineral salt"]
+        PR2["SPOKE schedules\nBM production to\nfeed P-HUB"]
+    end
+
+    subgraph "PROCUREMENT"
+        PU1["Calculate RM\nrequirement from\nBOM backward"]
+        PU2["Source battery scrap\nat favorable LME"]
+    end
+
+    subgraph "ACCOUNTS"
+        AC1["Collect advance\nfrom buyer per PI"]
+        AC2["Track receivables\nagainst contract value"]
+    end
+
+    C1 -.->|"Negotiation\ndata"| C2
+    C2 -.-> C3
+    C3 -.->|"Yes"| C4
+    C3 -.->|"No — renegotiate"| C1
+    C4 -.-> C5
+    C4 -.-> C6
+
+    C4 -.->|"Qty + timeline\nfor production"| I1
+    C2 -.->|"Total demand\nover 6 months"| I2
+    C2 -.->|"Buyer quality\nrequirements"| I3
+    C2 -.->|"Shipment months\nand volumes"| I4
+
+    C6 -.->|"What's in FG?"| ST1
+    ST1 -.->|"Available bags\n+ COA specs"| C6
+    C4 -.->|"Book material"| ST2
+
+    I1 -.-> PR1
+    PR1 -.->|"BM demand"| PR2
+    I2 -.-> PU1
+    PU1 -.-> PU2
+    I3 -.->|"Testing specs"| PR1
+
+    C5 -.->|"PI amount"| AC1
+    C2 -.->|"Contract value"| AC2
+    AC1 ==>|"Advance\ncollected"| C4
+
+    class C1,C2,C4,C5,C6 salesbd
+    class ST1,ST2 stores
+    class PR1,PR2 prod
+    class PU1,PU2 purchase
+    class AC1,AC2 finance
+    class I1,I2,I3,I4 salesbd
+    class C3 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 3: Export Information + Material Chain (Detailed) -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>3. Export Sales — Combined Information + Material Chain</h2>
+<p class="flow-desc">Complete export cycle showing material movement (solid), information/document flow (dashed), and financial flow (double). Every notification trigger between departments is shown.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef qa fill:#a29bfe,stroke:#6c5ce7,stroke-width:2px,color:#fff
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "SALES & BD — EXPORT PROCESS"
+        EX1["Sales Order\nagainst umbrella\ncontract"]
+        EX2["Proforma Invoice\nadvance collection"]
+        EX3["Export Process\nDocument created"]
+        EX4["Vessel Booking\nshipping line,\nport, dates"]
+        EX5["Container Booking\nDraft → notify\ndepartments"]
+        EX6{"Container\nConfirmed?"}
+        EX7["Container Confirmed\ncontainer number\nassigned"]
+        EX8["Schedule 3rd-party\ninspection"]
+        EX9["Prepare 8+ Declarations:\nEVD, FEMA, SCOMET,\nHSN, Packing Note,\nLabels, Write-up,\nE-Way Bill"]
+    end
+
+    subgraph "STORES & LOGISTICS"
+        ST1["Check FG availability\nbags with COA"]
+        ST2["Select bags by\nCOA spec match:\nCo%, Ni%, moisture"]
+        ST3["Move FG to\nprocessing area\n1 day before shipment"]
+        ST4["Order Packing\nbag weights, pallets,\nseal numbers"]
+        ST5["Generate Packing Note\nMM/LGS/PN/___\n+ print bag labels A4"]
+        ST6["Load container\nexternal weighment"]
+        ST7["Lock and seal\ncontainer"]
+    end
+
+    subgraph "QA/QC"
+        QA1["Verify COA for\nselected bags"]
+        QA2["Third-party\nsampling & sealing"]
+        QA3["Composite sample\nsealed for buyer"]
+    end
+
+    subgraph "ACCOUNTS & FINANCE"
+        AC1["Collect advance\nfrom buyer via PI"]
+        AC2["Commercial Invoice USD\nCOA × LME × Qty\nICEGATE exchange rate"]
+        AC3["EXIM Invoice\n+ E-Invoice\n+ E-Way Bill"]
+        AC4["DBK and RoDTEP\nclaims processed"]
+    end
+
+    subgraph "EXTERNAL PARTIES"
+        CHA["CHA\nCustoms House Agent"]
+        INSP["Third-Party\nInspector"]
+        PORT["Customs / Port\nShipping Bill / BL"]
+        BUYER["Export Customer"]
+    end
+
+    EX1 -.->|"SO details"| EX2
+    EX2 -.->|"PI amount"| AC1
+    AC1 ==>|"Advance\ncollected"| EX1
+    EX1 -.->|"What stock\navailable?"| ST1
+    ST1 -.->|"Available bags\n+ COA list"| EX3
+    EX3 -.->|"Export initiated"| EX4
+    EX4 -.->|"Vessel confirmed"| EX5
+    EX5 -.->|"Draft booking\nnotify all depts"| EX6
+    EX6 -.->|"No — reschedule"| EX4
+    EX6 -.->|"Yes"| EX7
+
+    EX7 -.->|"Container number\n+ date confirmed"| ST3
+    ST3 --> ST2
+    ST2 -.->|"Bags selected\nfor verification"| QA1
+    EX8 -.->|"Schedule\ninspection"| INSP
+    INSP --> QA2
+    QA1 -.->|"COA verified"| ST4
+    QA2 --> QA3
+    QA3 -->|"Sealed samples"| BUYER
+
+    ST4 --> ST5
+    ST5 -->|"Packed bags\non pallets"| ST6
+    ST6 -->|"Loaded\ncontainer"| ST7
+
+    EX9 -.->|"Declaration\ndocs bundle"| CHA
+    ST7 -.->|"Container sealed\nfinal weight"| AC2
+    AC2 -.-> AC3
+    AC3 -.->|"Invoice docs"| PORT
+    CHA -.->|"Customs\nclearance"| PORT
+    PORT -.->|"Shipping Bill\nissued"| AC4
+    AC4 ==>|"Govt credits\nclaimed"| AC2
+
+    ST7 -->|"Container\nto port"| PORT
+    PORT -->|"Vessel\ncarries container"| BUYER
+    BUYER ==>|"Payment USD\nwire transfer"| AC2
+
+    class EX1,EX2,EX3,EX4,EX5,EX7,EX8,EX9 salesbd
+    class ST1,ST2,ST3,ST4,ST5,ST6,ST7 stores
+    class QA1,QA2,QA3 qa
+    class AC1,AC2,AC3,AC4 finance
+    class CHA,INSP,PORT,BUYER external
+    class EX6 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 4: Domestic Sales Information + Material Chain -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>4. Domestic Sales — Combined Information + Material Chain</h2>
+<p class="flow-desc">Simpler flow but supports multi-item orders (aluminum + iron + copper + plastic in one truck). Shows how buyer inquiry triggers information cascade and material movement.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "SALES & BD — DOMESTIC"
+        DS1["Buyer inquiry:\nwhat material,\nhow much"]
+        DS2["Rate negotiation\nper item type:\nAl, Fe, Cu, Plastic"]
+        DS3{"HOD\nApproval?"}
+        DS4["Material booked\nin inventory\nmarked for sale"]
+    end
+
+    subgraph "STORES & LOGISTICS"
+        DST1["Check available\nmaterial: Al, Fe,\nCu, Plastic, BM"]
+        DST2["Buyer vehicle\narrives at facility"]
+        DST3["Vehicle tare\nweighment"]
+        DST4["Bag-wise weighment\nand loading\nmultiple item types"]
+        DST5["Vehicle gross\nweighment"]
+        DST6["Net weight\ncalculation\nper item type"]
+    end
+
+    subgraph "ACCOUNTS"
+        DA1["Prepare Invoice\n+ Delivery Challan\nGST per item"]
+        DA2{"Payment\nConfirmed?"}
+        DA3["Release vehicle\ngate-out clearance"]
+    end
+
+    subgraph "BUYER"
+        BUY["Domestic\nBuyer"]
+    end
+
+    BUY -.->|"Inquiry:\nitems + qty"| DS1
+    DS1 -.->|"What's available?"| DST1
+    DST1 -.->|"Availability\nconfirmed"| DS2
+    DS2 -.->|"Rates for\napproval"| DS3
+    DS3 -.->|"Rejected"| DS2
+    DS3 -.->|"Approved"| DS4
+    DS4 -.->|"Booking info:\nitems, qty, buyer"| DST1
+
+    DST2 -->|"Vehicle enters\nfacility"| DST3
+    DST3 -->|"Tare weight\nrecorded"| DST4
+    DST4 -->|"Bags loaded:\nAl + Fe + Cu +\nPlastic"| DST5
+    DST5 -->|"Gross weight\nrecorded"| DST6
+
+    DST6 -.->|"Net weights\nper item type"| DA1
+    DS4 -.->|"Rates + terms"| DA1
+    DA1 -.->|"Invoice sent\nfor payment"| DA2
+    DA2 -.->|"No — hold"| DA1
+    DA2 -.->|"Yes"| DA3
+    DA3 -.->|"Gate-out\nclearance"| DST2
+
+    DA1 -.->|"Invoice copy"| BUY
+    DST4 -->|"Material\nloaded"| BUY
+    BUY ==>|"Payment INR\nbefore release"| DA2
+
+    class DS1,DS2,DS4 salesbd
+    class DST1,DST2,DST3,DST4,DST5,DST6 stores
+    class DA1,DA3 finance
+    class BUY external
+    class DS3,DA2 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 5: Sales → Production Planning Information Flow -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>5. Sales → Production Planning — Information + Material Flow</h2>
+<p class="flow-desc">How blanket orders and sales forecasts from BD drive production scheduling. Buyer COA requirements define what gets produced and to what spec. Stock availability checks close the feedback loop.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef qa fill:#a29bfe,stroke:#6c5ce7,stroke-width:2px,color:#fff
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "SALES & BD — DEMAND SIGNAL"
+        S1["Active Blanket Orders\ntotal committed qty\nacross all customers"]
+        S2["Sales Pipeline\nupcoming orders,\nnew buyer negotiations"]
+        S3["Buyer COA Requirements\nCo% > X, Ni% > Y,\nmoisture < Z"]
+        S4["Shipment Calendar\nwhich month,\nhow many containers"]
+    end
+
+    subgraph "STORES — STOCK POSITION"
+        ST1["FG Inventory Report\nBM bags: qty, COA,\nage, warehouse zone"]
+        ST2["Mineral Salt Inventory\nCoSO4, NiCO3, Li2CO3,\nMnCO3, Na2SO4"]
+        ST3{"Sufficient FG\nfor committed\norders?"}
+        ST4["Issue BM to P-HUB\nvia MRS"]
+        ST5["Issue RM to SPOKE\nvia MRS"]
+    end
+
+    subgraph "PRODUCTION — SCHEDULING"
+        PH1["P-HUB schedules\nchemical processing\nbased on demand"]
+        PH2["P-HUB produces\nmineral salts\nper buyer spec"]
+        SP1["SPOKE schedules\nmechanical processing\nto feed P-HUB"]
+        SP2["SPOKE produces\nBlack Mass\nbatch by batch"]
+    end
+
+    subgraph "QA/QC — SPEC COMPLIANCE"
+        QA1["Test against buyer\nCOA thresholds"]
+        QA2{"Meets buyer\nspec?"}
+        QA3["COA issued\nper bag / batch"]
+        QA4["Reject / Blend\nto meet spec"]
+    end
+
+    S1 -.->|"Committed qty\n+ timeline"| ST3
+    S2 -.->|"Forecasted\ndemand"| ST3
+    ST1 -.->|"Current BM\nstock"| ST3
+    ST2 -.->|"Current salt\nstock"| ST3
+
+    ST3 -.->|"No — trigger\nproduction"| PH1
+    ST3 -.->|"Yes — ready\nfor dispatch"| S4
+    PH1 -.->|"BM requirement"| SP1
+
+    SP1 -.->|"MRS request"| ST5
+    ST5 -->|"Battery scrap\nissued"| SP2
+    SP2 -->|"BM bags\nproduced"| ST1
+
+    PH1 -.->|"MRS request"| ST4
+    ST4 -->|"BM bags\nissued"| PH2
+    PH2 -->|"Mineral salts\nproduced"| ST2
+
+    S3 -.->|"Buyer spec\nthresholds"| QA1
+    SP2 -->|"BM samples"| QA1
+    PH2 -->|"Salt samples"| QA1
+    QA1 --> QA2
+    QA2 -->|"Pass"| QA3
+    QA2 -->|"Fail"| QA4
+    QA3 -.->|"COA data added\nto bag record"| ST1 & ST2
+    QA4 -->|"Reprocess\nor blend"| PH2
+
+    class S1,S2,S3,S4 salesbd
+    class ST1,ST2,ST4,ST5 stores
+    class PH1,PH2,SP1,SP2 prod
+    class QA1,QA3,QA4 qa
+    class ST3,QA2 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 6: Sales → Procurement Information Flow -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>6. Sales → Procurement — Demand-Driven Purchasing</h2>
+<p class="flow-desc">How sales demand flows backward through the value chain to drive procurement decisions. LME price monitoring, vendor selection, and PO generation are all triggered by downstream demand from Sales/BD.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef purchase fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "SALES & BD — DEMAND ORIGIN"
+        SD1["Blanket Order Pipeline\nTotal committed:\nqty across all\ncustomers & products"]
+        SD2["Production Deficit\nFG stock insufficient\nfor committed orders"]
+        SD3["RM Requirement\nBOM backward calculation:\nBM needed → Battery\nscrap needed"]
+    end
+
+    subgraph "PROCUREMENT — PURCHASING CYCLE"
+        PR1["LME Price Monitoring\nDaily London Metal\nExchange tracking"]
+        PR2{"LME\nFavorable?"}
+        PR3["Vendor Sourcing\nIdentify suppliers\nfor battery scrap"]
+        PR4["Purchase Request\nChemistry, Spec, Qty,\nRate, Payment Terms"]
+        PR5{"HOD\nApproval?"}
+        PR6["Generate PO\nMaterial PO +\nTransport PO"]
+        PR7["Advance Payment\nRequest to Accounts"]
+        PR8["Track In-Transit\n14 documents:\nInvoice, E-Way, DC, LR,\nWeight Slip, Photos"]
+    end
+
+    subgraph "STORES"
+        ST1["Pre-arrival\nnotification received"]
+        ST2["Gate entry +\nweighment +\nGRN within 24h"]
+        ST3["Material enters\nRM inventory"]
+    end
+
+    subgraph "ACCOUNTS"
+        AC1["Process advance\npayment to vendor"]
+        AC2["Book Purchase Invoice\nGST input credit"]
+        AC3["Landed Cost Voucher\ntransport allocated\nto material valuation"]
+    end
+
+    subgraph "VENDOR"
+        VEN["Vendor /\nSupplier"]
+    end
+
+    SD1 -.->|"Demand forecast"| SD2
+    SD2 -.->|"Production gap"| SD3
+    SD3 -.->|"RM requirement\ntonnage + chemistry"| PR1
+
+    PR1 -.-> PR2
+    PR2 -.->|"Yes — buy now"| PR3
+    PR2 -.->|"No — wait"| PR1
+    PR3 -.-> PR4
+    PR4 -.-> PR5
+    PR5 -.->|"Rejected"| PR4
+    PR5 -.->|"Approved"| PR6
+
+    PR6 -.->|"PO shared\nwith vendor"| VEN
+    PR6 -.->|"PO + arrival\ninfo"| ST1
+    PR7 ==>|"Payment request"| AC1
+    AC1 ==>|"Advance paid"| VEN
+
+    VEN -->|"Truck + Material\ndispatched"| ST2
+    PR8 -.->|"Transit updates\n+ docs"| ST1
+    ST2 -->|"Material\nunloaded + verified"| ST3
+
+    ST2 -.->|"GRN data"| AC2
+    PR6 -.->|"Transport PO"| AC3
+
+    class SD1,SD2,SD3 salesbd
+    class PR1,PR3,PR4,PR6,PR7,PR8 purchase
+    class ST1,ST2,ST3 stores
+    class AC1,AC2,AC3 finance
+    class VEN external
+    class PR2,PR5 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 7: Sales → Finance Information Triggers -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>7. Sales → Finance — Information + Financial Triggers</h2>
+<p class="flow-desc">Every financial action is triggered by information from Sales/BD, Procurement, or Production. Shows the complete trigger chain from sales event to financial document.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef purchase fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "SALES-SIDE TRIGGERS"
+        ST1["PI Raised\nadvance amount,\nbuyer, bank details"]
+        ST2["Export Shipment\nCompleted\ncontainer sealed,\nfinal weights"]
+        ST3["Export Docs Ready\nEVD, FEMA, SCOMET,\nHSN, E-Way Bill"]
+        ST4["Customs Clearance\nShipping Bill issued\nat port"]
+        ST5["Domestic Sale\nCompleted\nnet weight per item,\nrates confirmed"]
+    end
+
+    subgraph "PURCHASE-SIDE TRIGGERS"
+        PT1["PO Approved\nadvance payment\nto vendor needed"]
+        PT2["GRN Completed\nPurchase Invoice\nto be booked"]
+        PT3["Transport PO\nLanded Cost\nallocation needed"]
+        PT4["Weight Discrepancy\nDebit Note to\nvendor"]
+    end
+
+    subgraph "PRODUCTION-SIDE TRIGGERS"
+        PD1["Cost Center Allocation\nDismantling, SPOKE,\nP-HUB, N-HUB, R&D"]
+        PD2["By-product Valuation\niron, aluminum,\ncopper, plastic"]
+        PD3["FG Costing\nBlack Mass,\nMineral Salts"]
+    end
+
+    subgraph "ACCOUNTS — PROCESSING"
+        A1["Process Payments\nbank, cash, UPI"]
+        A2["Book Invoices\nGST input/output"]
+        A3["Landed Cost Voucher\ntransport → material"]
+        A4["Sales Invoice USD\nCOA% × LME × Qty\nICEGATE FX rate"]
+        A5["Sales Invoice INR\nGST applied\nper item type"]
+        A6["EXIM Invoice +\nE-Invoice generated"]
+        A7["E-Way Bill\ngenerated"]
+        A8["DBK + RoDTEP\nclaims filed"]
+        A9["Cost Center\nMonthly Reporting"]
+        A10["Receivables Tracking\nAged receivable\nreports"]
+    end
+
+    subgraph "EXTERNAL"
+        VENDOR["Vendor"]
+        BUYER_EX["Export Buyer"]
+        BUYER_DOM["Domestic Buyer"]
+        GOVT["Government\nICEGATE / GST / Customs"]
+    end
+
+    ST1 -.->|"Collect advance"| A1
+    A1 ==>|"Advance\ncollected"| BUYER_EX
+    ST2 -.->|"Final weights\n+ COA data"| A4
+    A4 -.-> A6
+    ST3 -.->|"Compliance\ndocs"| A7
+    A6 -.->|"E-Invoice"| GOVT
+    A7 -.->|"E-Way Bill"| GOVT
+    ST4 -.->|"Shipping Bill"| A8
+    A8 ==>|"Credits claimed"| GOVT
+
+    ST5 -.->|"Net weights\n+ rates"| A5
+    A5 ==>|"GST Invoice"| BUYER_DOM
+    BUYER_DOM ==>|"Payment INR"| A1
+    BUYER_EX ==>|"Payment USD"| A1
+
+    PT1 -.->|"Advance request"| A1
+    A1 ==>|"Advance paid"| VENDOR
+    PT2 -.->|"GRN + Invoice"| A2
+    PT3 -.->|"Transport cost"| A3
+    PT4 -.->|"Discrepancy"| A2
+
+    PD1 -.-> A9
+    PD2 -.-> A9
+    PD3 -.-> A9
+    A4 -.-> A10
+    A5 -.-> A10
+
+    class ST1,ST2,ST3,ST4,ST5 salesbd
+    class PT1,PT2,PT3,PT4 purchase
+    class PD1,PD2,PD3 prod
+    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10 finance
+    class VENDOR,BUYER_EX,BUYER_DOM,GOVT external
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 8: Cross-Department Information Dependencies -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>8. Cross-Department Information Dependencies — From Sales/BD Perspective</h2>
+<p class="flow-desc">For each Sales/BD action, which departments are notified and what information they receive. Includes both systemized and informal (WhatsApp/phone) channels.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph LR
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef qa fill:#a29bfe,stroke:#6c5ce7,stroke-width:2px,color:#fff
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef purchase fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px,color:#2d3436
+    classDef ceo fill:#ff7675,stroke:#d63031,stroke-width:2px,color:#fff
+
+    subgraph "SALES & BD ACTIONS"
+        A1["New Contract\nSigned"]
+        A2["Sales Order\nCreated"]
+        A3["Container Booking\nDraft"]
+        A4["Container\nConfirmed"]
+        A5["Shipment\nCompleted"]
+        A6["Domestic Sale\nApproved"]
+    end
+
+    subgraph "PROCUREMENT"
+        P1["Demand signal\nfor RM sourcing"]
+        P2["Timeline for\nnext purchase"]
+    end
+
+    subgraph "STORES"
+        S1["FG stock query\nreserve material"]
+        S2["Prepare for\nFG movement"]
+        S3["Begin order\npacking process"]
+        S4["Book material\nfor domestic"]
+    end
+
+    subgraph "PRODUCTION"
+        PR1["Production target\nwhat to produce"]
+        PR2["Priority\nscheduling"]
+    end
+
+    subgraph "QA/QC"
+        Q1["Buyer spec\nthresholds"]
+        Q2["Pre-export\nCOA recheck"]
+    end
+
+    subgraph "ACCOUNTS"
+        F1["PI for advance\ncollection"]
+        F2["Prepare export\ninvoice"]
+        F3["Prepare domestic\ninvoice"]
+    end
+
+    subgraph "CEO / HOD"
+        C1["Contract approval\noverrides"]
+        C2["Rate approval\ndomestic"]
+    end
+
+    A1 -.->|"qty + timeline"| P1
+    A1 -.->|"reserve FG"| S1
+    A1 -.->|"production\ntarget"| PR1
+    A1 -.->|"buyer COA\nspec"| Q1
+    A1 -.->|"PI generation"| F1
+    A1 -.->|"approval"| C1
+
+    A2 -.->|"next order\ntiming"| P2
+    A2 -.->|"specific qty\ncheck"| S1
+
+    A3 -.->|"prepare for\nmovement"| S2
+    A3 -.->|"schedule\nrecheck"| Q2
+    A3 -.->|"priority\nprocessing"| PR2
+
+    A4 -.->|"begin packing"| S3
+
+    A5 -.->|"invoice\ngeneration"| F2
+
+    A6 -.->|"book material"| S4
+    A6 -.->|"domestic\ninvoice"| F3
+    A6 -.->|"rate\napproval"| C2
+
+    class A1,A2,A3,A4,A5,A6 salesbd
+    class P1,P2 purchase
+    class S1,S2,S3,S4 stores
+    class PR1,PR2 prod
+    class Q1,Q2 qa
+    class F1,F2,F3 finance
+    class C1,C2 ceo
+</pre>
+</div>
+
+<table>
+  <tr><th>Sales/BD Action</th><th>Notifies</th><th>Information Sent</th><th>Current Method</th></tr>
+  <tr><td>Contract Signed</td><td>Procurement, Stores, Production, QA, Finance, CEO</td><td>Qty, timeline, buyer spec, rate formula</td><td>WhatsApp + Walk-over</td></tr>
+  <tr><td>Sales Order Created</td><td>Procurement, Stores</td><td>Specific qty, delivery date, item</td><td>ERP (to be systemized)</td></tr>
+  <tr><td>Container Booking (Draft)</td><td>Stores, QA, Production</td><td>Tentative date, FG movement prep</td><td>WhatsApp</td></tr>
+  <tr><td>Container Confirmed</td><td>Stores</td><td>Container number, exact date, begin packing</td><td>ERP notification</td></tr>
+  <tr><td>Export Shipment Done</td><td>Accounts</td><td>Final weights, COA, commercial invoice data</td><td>ERP + manual handoff</td></tr>
+  <tr><td>Domestic Sale Approved</td><td>Stores, Accounts, HOD</td><td>Items, qty, rates, buyer details</td><td>Phone + walk-over</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 9: Complete Procurement + Receiving (Material + Info) -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>9. Battery Procurement & Receiving — Material + Information + Financial</h2>
+<p class="flow-desc">The full procurement cycle showing material arriving, information exchanged at each step, and payments flowing. Triggered by demand signal from Sales/BD.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef salesbd fill:#fdcb6e,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef purchase fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px,color:#2d3436
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef finance fill:#dfe6e9,stroke:#b2bec3,stroke-width:2px,color:#2d3436
+    classDef external fill:#fab1a0,stroke:#e17055,stroke-width:2px,color:#2d3436
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    DEMAND["Sales/BD\nDemand Signal"] -.->|"RM requirement"| P1
+
+    subgraph "PURCHASE DEPARTMENT"
+        P1["Identify need\nVendor sourcing\nLME price check"]
+        P2["Create PR\nChemistry, Spec,\nQty, Rate, Terms"]
+        P3{"HOD\nApproves?"}
+        P4["Generate POs\nMaterial PO +\nTransport PO"]
+        P5["Release advance\npayment request"]
+        P6["Track in-transit\n14 docs: Invoice,\nE-Way, DC, LR,\nWeight Slip, Photos"]
+    end
+
+    subgraph "ACCOUNTS"
+        A1["Process advance\nto vendor"]
+        A2["Book Purchase\nInvoice + GST"]
+        A3["Landed Cost\nVoucher: transport\n→ material value"]
+    end
+
+    subgraph "STORES & LOGISTICS"
+        S1["Receive in-transit\nnotification"]
+        S2["Gate Entry\ndoc verification"]
+        S3["External Weighment\nTare → Gross → Net"]
+        S4["Unloading at\ndesignated dock"]
+        S5{"Weight vs Invoice\n±5% tolerance?"}
+        S6["Generate GRN\nwithin 24 hours\n22 data columns"]
+        S7["Material enters\nRM inventory"]
+        S8["Escalate to\nPurchase / BD"]
+    end
+
+    subgraph "VENDOR"
+        VEN["Vendor /\nSupplier"]
+    end
+
+    P1 -.-> P2 -.-> P3
+    P3 -.->|"Rejected"| P1
+    P3 -.->|"Approved"| P4
+    P4 -.->|"PO sent"| VEN
+    P5 ==>|"Payment request"| A1
+    A1 ==>|"Advance paid"| VEN
+
+    P4 -.->|"PO + arrival info"| S1
+    P6 -.->|"Transit updates"| S1
+
+    VEN -->|"Truck + Material\ndispatched"| S2
+    S2 --> S3 --> S4 --> S5
+    S5 -->|"Within tolerance"| S6
+    S5 -->|"Outside tolerance"| S8
+    S8 -.->|"Discrepancy\nreported"| P1
+    S8 -.->|"Accept / Reject\n/ Debit Note"| S6
+
+    S6 --> S7
+    S6 -.->|"GRN data"| A2
+    P4 -.->|"Transport PO"| A3
+
+    class DEMAND salesbd
+    class P1,P2,P4,P5,P6 purchase
+    class S1,S2,S3,S4,S6,S7,S8 stores
+    class A1,A2,A3 finance
+    class VEN external
+    class P3,S5 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 10: Production Material + Information -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>10. Production (SPOKE + P-HUB) — Material + Information + QA Loop</h2>
+<p class="flow-desc">Material transforms through mechanical and chemical processing. Information flows as MRS requests, sample submissions, COA results, and batch tracking data. Every stage has a QA gate.</p>
+<div class="diagram-container">
+<pre class="mermaid">
+graph TD
+    classDef stores fill:#55efc4,stroke:#00b894,stroke-width:2px,color:#2d3436
+    classDef prod fill:#74b9ff,stroke:#0984e3,stroke-width:2px,color:#2d3436
+    classDef qa fill:#a29bfe,stroke:#6c5ce7,stroke-width:2px,color:#fff
+    classDef decision fill:#ffffff,stroke:#333333,stroke-width:2px
+
+    subgraph "STORES"
+        ST_RM["RM Inventory\nBattery Scrap"]
+        ST_ISSUE1["Issue to SPOKE\nvia MRS"]
+        ST_BP["Receive By-products\nCasing, Ni, Al,\nPlastic, Wire"]
+        ST_CELLS["Receive sorted cells\nEOL + Second Life"]
+        ST_BM["FG Store: BM bags\nA ~55-58%, B ~3-5%"]
+        ST_ISSUE2["Issue BM to P-HUB\nvia MRS"]
+        ST_SALTS["FG Store:\nMineral Salts\nsealed with COA"]
+        ST_MASS["Mass balance check\ninput vs outputs ±5%"]
+    end
+
+    subgraph "SPOKE — MECHANICAL"
+        SP1["Receive battery\npacks / modules"]
+        SP2["Dismantling\nDay/Night shifts\n50-piece batches"]
+        SP3["Separate outputs:\nCasing | Ni | Al |\nPlastic | Wire | Cells"]
+        SP4["Cell Testing\n& Segregation"]
+        SP5{"Cell\nviable?"}
+        SP6["EOL → Discharge\n8-12 hrs"]
+        SP7["Second Life\ngrade by voltage"]
+        SP8["Drying →\nCrushing\n3.5-5 ton/batch"]
+        SP9["BM-A + BM-B +\nIron + Al&Cu +\nPlastic output"]
+        SP10["Weigh, bag, code\nMM/BM/LCO/Bag-XX"]
+        SP11["Take sample\nfrom each bag"]
+    end
+
+    subgraph "P-HUB — CHEMICAL"
+        PH1["Receive BM\nverify COA"]
+        PH2["Leaching\nBM + H2SO4 +\nH2O2 + Water"]
+        PH3["Graphite\nWashing → Drying"]
+        PH4["ACF Removal\n→ ACF Powder"]
+        PH5["Mn SX →\nMnCO3 / MnSO4"]
+        PH6["Co SX →\nCoSO4 crystals"]
+        PH7["Ni Precipitation\n→ NiCO3 / NiSO4"]
+        PH8["Li Precipitation\n→ Li2CO3"]
+        PH9["Na2SO4\nCrystallization"]
+    end
+
+    subgraph "QA/QC"
+        QA1["Receive sample\nlog: source, batch,\nbag, date"]
+        QA2["ICP Testing\nCo%, Ni%, Li%,\nMn%, Moisture%"]
+        QA3{"Pass /\nFail?"}
+        QA4["COA issued\nper bag / product"]
+        QA5["Reject:\nreprocess / blend"]
+    end
+
+    ST_RM --> ST_ISSUE1
+    ST_ISSUE1 -.->|"MRS info"| SP1
+    ST_ISSUE1 -->|"Material\nissued"| SP1
+    SP1 --> SP2 --> SP3
+    SP3 -->|"By-products"| ST_BP
+    SP3 --> SP4 --> SP5
+    SP5 -->|"EOL"| SP6
+    SP5 -->|"Second Life"| SP7
+    SP7 -->|"Cells to stores"| ST_CELLS
+    SP6 --> SP8 --> SP9 --> SP10 --> SP11
+
+    SP11 -->|"Sample"| QA1
+    QA1 -.->|"Acknowledge\n+ ETA"| SP11
+    QA1 --> QA2 --> QA3
+    QA3 -->|"Pass"| QA4
+    QA3 -->|"Fail"| QA5
+    QA4 -.->|"COA data"| SP10
+    SP10 -->|"Sealed BM bags"| ST_BM
+    ST_BP & ST_CELLS --> ST_MASS
+
+    ST_BM --> ST_ISSUE2
+    ST_ISSUE2 -.->|"MRS info\n+ COA"| PH1
+    ST_ISSUE2 -->|"BM bags\nissued"| PH1
+
+    PH1 --> PH2
+    PH2 -->|"Graphite Cake"| PH3
+    PH2 -->|"Leach Liquor"| PH4
+    PH4 -->|"PLS Liquid"| PH5
+    PH5 -->|"Raffinate-C"| PH6
+    PH6 -->|"Raffinate-N"| PH7
+    PH7 -.->|"Li2SO4\nin filtrate"| PH8
+    PH5 & PH6 -->|"Na2SO4"| PH9
+
+    PH2 & PH4 & PH5 & PH6 -->|"Stage samples"| QA1
+    PH3 & PH4 & PH5 & PH6 & PH7 & PH8 & PH9 -->|"Final product"| ST_SALTS
+    QA4 -.->|"Stage + Final\nCOA"| ST_SALTS
+
+    class ST_RM,ST_ISSUE1,ST_BP,ST_CELLS,ST_BM,ST_ISSUE2,ST_SALTS,ST_MASS stores
+    class SP1,SP2,SP3,SP4,SP6,SP7,SP8,SP9,SP10,SP11 prod
+    class PH1,PH2,PH3,PH4,PH5,PH6,PH7,PH8,PH9 prod
+    class QA1,QA2,QA4,QA5 qa
+    class SP5,QA3 decision
+</pre>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FLOW 11: Information Gap Analysis -->
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<div class="flow-section">
+<h2>11. Information & Material Flow Gap Analysis</h2>
+<p class="flow-desc">What information currently flows informally vs. what should be systemized. Decision authority gaps and notification method gaps from the Sales/BD perspective.</p>
+
+<table>
+  <tr><th>Flow</th><th>Current State</th><th>Gap</th><th>Impact</th><th>Priority</th></tr>
+  <tr>
+    <td><strong>Contract → Production Signal</strong></td>
+    <td>Verbal / WhatsApp from BD to production heads</td>
+    <td>No system-level demand planning from blanket orders to production scheduling</td>
+    <td>Production may not align with committed timelines; last-minute rush</td>
+    <td>CRITICAL</td>
+  </tr>
+  <tr>
+    <td><strong>Container Booking → Stores</strong></td>
+    <td>WhatsApp notification when container is booked</td>
+    <td>Draft container booking doesn't trigger formal FG preparation in system</td>
+    <td>Stores may not start FG movement in time; packing delayed</td>
+    <td>CRITICAL</td>
+  </tr>
+  <tr>
+    <td><strong>Buyer COA Spec → QA/QC</strong></td>
+    <td>QA knows general specs but buyer-specific thresholds are verbal</td>
+    <td>No system record linking buyer requirements to COA pass/fail thresholds</td>
+    <td>Wrong bags may be selected; shipment rejected by buyer</td>
+    <td>CRITICAL</td>
+  </tr>
+  <tr>
+    <td><strong>Sales Pricing Formula</strong></td>
+    <td>COA% × LME × Qty calculated in Excel outside ERP</td>
+    <td>Pricing calculation not integrated into sales invoice workflow</td>
+    <td>Manual errors in invoice; pricing disputes with buyers</td>
+    <td>CRITICAL</td>
+  </tr>
+  <tr>
+    <td><strong>Stock Availability → Sales</strong></td>
+    <td>Sales calls Stores to check FG; no real-time visibility</td>
+    <td>No dashboard showing FG bags by COA profile available for sale</td>
+    <td>Sales commits to quantities that may not be available or matching spec</td>
+    <td>HIGH</td>
+  </tr>
+  <tr>
+    <td><strong>Export Declarations (8+ docs)</strong></td>
+    <td>Manually created in Word/Excel templates</td>
+    <td>Declaration documents not auto-generated from ERP data</td>
+    <td>Repetitive data entry; errors in compliance documents; delays</td>
+    <td>HIGH</td>
+  </tr>
+  <tr>
+    <td><strong>Domestic Multi-Item Pricing</strong></td>
+    <td>Rates decided verbally per item; no standard rate card</td>
+    <td>No system-managed rate card for by-products (Al, Fe, Cu, Plastic)</td>
+    <td>Inconsistent pricing; margin leakage on domestic sales</td>
+    <td>HIGH</td>
+  </tr>
+  <tr>
+    <td><strong>Vessel Booking → Container Booking Link</strong></td>
+    <td>Currently not connected in ERP; manual navigation between docs</td>
+    <td>Vessel booking and container booking are separate unlinked documents</td>
+    <td>Workflow breaks; manual tracking of booking progression</td>
+    <td>HIGH</td>
+  </tr>
+  <tr>
+    <td><strong>Sales Order → Production Status</strong></td>
+    <td>Sales manually checks with production on fulfillment progress</td>
+    <td>No real-time production status tracking on sales order</td>
+    <td>Sales cannot give accurate delivery timelines to customers</td>
+    <td>HIGH</td>
+  </tr>
+  <tr>
+    <td><strong>Department Notification Methods</strong></td>
+    <td>Mix of WhatsApp, phone calls, walk-overs, and some ERP notifications</td>
+    <td>No standardized notification protocol per event type</td>
+    <td>Information lost, delayed, or missed; no audit trail</td>
+    <td>HIGH</td>
+  </tr>
+  <tr>
+    <td><strong>Decision Authority Chain</strong></td>
+    <td>HOD/Admin approves most things; CEO for overrides</td>
+    <td>Approval thresholds and escalation paths not formally documented or enforced in system</td>
+    <td>Bottleneck at HOD level; no delegation for routine approvals</td>
+    <td>MEDIUM</td>
+  </tr>
+  <tr>
+    <td><strong>Shipment Calendar / Planning</strong></td>
+    <td>Sales team tracks mentally or in personal notes</td>
+    <td>No shared shipment calendar visible to all departments</td>
+    <td>Stores, QA, and Accounts don't know what's coming until last minute</td>
+    <td>MEDIUM</td>
+  </tr>
+  <tr>
+    <td><strong>LME Price → Procurement Timing</strong></td>
+    <td>Purchase head monitors LME informally; buys when favorable</td>
+    <td>No system alert when LME hits favorable threshold for procurement</td>
+    <td>Missed buying opportunities; suboptimal procurement cost</td>
+    <td>MEDIUM</td>
+  </tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- Department Information Matrix -->
+<!-- ============================================================ -->
+<div class="flow-section">
+<h2>12. Department Information Exchange Matrix</h2>
+<p class="flow-desc">Complete matrix of what information flows between each pair of departments, covering both material-related data and pure information/decision flows.</p>
+
+<table>
+  <tr><th>From → To</th><th>Sales & BD</th><th>Procurement</th><th>Stores</th><th>SPOKE</th><th>P-HUB</th><th>QA/QC</th><th>Accounts</th></tr>
+  <tr>
+    <td><strong>Sales & BD</strong></td>
+    <td>—</td>
+    <td>Demand signal, RM requirement, procurement timing</td>
+    <td>Stock query, FG reservation, order packing instructions, shipment schedule</td>
+    <td>Production target (indirect via Stores)</td>
+    <td>Production target (indirect via Stores)</td>
+    <td>Buyer COA specs, pre-export recheck request, inspection scheduling</td>
+    <td>PI for advance, invoice requests, export doc data, rate + weights</td>
+  </tr>
+  <tr>
+    <td><strong>Procurement</strong></td>
+    <td>Vendor market intel, LME trends</td>
+    <td>—</td>
+    <td>PO info, arrival dates, 14 transit docs, vendor details</td>
+    <td>—</td>
+    <td>—</td>
+    <td>—</td>
+    <td>Advance payment requests, PO for invoice booking, transport PO</td>
+  </tr>
+  <tr>
+    <td><strong>Stores</strong></td>
+    <td>FG availability, COA details per bag, by-product stock levels</td>
+    <td>Weight discrepancy reports</td>
+    <td>—</td>
+    <td>Material issued via MRS</td>
+    <td>BM issued via MRS with COA</td>
+    <td>Non-battery QC request, receipt inspection request</td>
+    <td>GRN data, stock movements, packing weights</td>
+  </tr>
+  <tr>
+    <td><strong>SPOKE</strong></td>
+    <td>—</td>
+    <td>—</td>
+    <td>By-products returned, BM bags + COA, second-life cells, mass balance data</td>
+    <td>—</td>
+    <td>—</td>
+    <td>BM samples after crushing</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>P-HUB</strong></td>
+    <td>—</td>
+    <td>—</td>
+    <td>Finished mineral salts + COA, chemical reagent consumption data</td>
+    <td>—</td>
+    <td>—</td>
+    <td>Stage-wise + final product samples</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>QA/QC</strong></td>
+    <td>COA for export clearance, moisture + ICP recheck results</td>
+    <td>—</td>
+    <td>COA pass/fail → accept/reject into store, non-battery inspection results</td>
+    <td>COA: pass → seal bag, fail → reprocess/blend</td>
+    <td>Stage COA: pass → next stage, fail → hold. Final COA → FG</td>
+    <td>—</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>Accounts</strong></td>
+    <td>Payment confirmation (advance collected from buyer), receivables aging</td>
+    <td>Payment confirmation (advance paid to vendor)</td>
+    <td>—</td>
+    <td>—</td>
+    <td>—</td>
+    <td>—</td>
+    <td>—</td>
+  </tr>
+</table>
+</div>
+
+<div class="footer">
+  Master Information & Material Flow Map v1.0 &nbsp;|&nbsp; 15 May 2026 &nbsp;|&nbsp; Information origin: Sales & Business Development
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#e8e8e8',
+      primaryTextColor: '#111111',
+      primaryBorderColor: '#555555',
+      lineColor: '#444444',
+      secondaryColor: '#f0f0f0',
+      tertiaryColor: '#f5f5f5',
+      nodeBorder: '#555555',
+      mainBkg: '#e8e8e8',
+      clusterBkg: '#f5f5f5',
+      clusterBorder: '#999999',
+      titleColor: '#111111',
+      edgeLabelBackground: '#ffffff',
+      fontSize: '11px',
+      fontFamily: 'Inter, sans-serif'
+    },
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      nodeSpacing: 50,
+      rankSpacing: 60,
+      padding: 15,
+      useMaxWidth: false
+    }
+  });
+</script>
+
+</body>
+</html>
