@@ -1,0 +1,795 @@
+
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\4\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://chatgpt.com/share/6a4cd479-1b14-83ee-9a7d-805ca231224c
+---
+ChatGPT - Branch · Twenty CRM Overview
+Skip to content
+New chat
+Search chats
+Images
+Chat history
+New chat
+Search chats
+Images
+Apps
+Deep research
+See plans and pricing
+Settings
+Help
+Get responses tailored to you
+Log in to get answers based on saved chats, plus create images and upload files.
+Log in
+ChatGPT
+Log in
+Sign up for free
+Voice
+ChatGPT is AI. By using it, you agree to our 
+Terms
+ & 
+Privacy Policy
+. Chats may be reviewed and used to improve our AI models. 
+Learn more
+
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\492\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://docs.twenty.com/developers/contribute/capabilities/local-setup#windows-wsl
+---
+Local Setup - Twenty Documentation
+Documentation Index
+Fetch the complete documentation index at: 
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Twenty Documentation
+ home page
+Getting Started
+User Guide
+Developers
+Try Twenty
+Try Twenty
+Search...
+Navigation
+Contribute
+Local Setup
+Search...
+⌘
+K
+Overview
+Developers
+Apps
+Getting Started
+Tutorial
+Config
+Data
+Logic
+Layout
+Operations
+Translations
+API
+APIs
+Webhooks
+OAuth
+Self-Host
+Docker Compose
+Setup
+Upgrade guide
+Troubleshooting
+Contribute
+Local Setup
+Commands
+Style Guide
+English
+On this page
+Prerequisites
+Step 1: Git Clone
+Step 2: Position yourself at the root
+Step 3: Set up a PostgreSQL Database
+Step 4: Set up a Redis Database (cache)
+Step 5: Set up environment variables
+Step 6: Installing dependencies
+Step 7: Running the project
+Step 8: Use Twenty
+Troubleshooting
+Contribute
+Local Setup
+The guide for contributors (or curious developers) who want to run Twenty locally.
+​
+Prerequisites
+ 
+Linux and macOS
+ 
+Windows (WSL)
+Before you can install and use Twenty, make sure you install the following on your computer:
+Git
+Node v24.5.0
+yarn v4
+nvm
+npm
+ won’t work, you should use 
+yarn
+ instead. Yarn is now shipped with Node.js, so you don’t need to install it separately.
+You only have to run 
+corepack enable
+ to enable Yarn if you haven’t done it yet.
+Install WSL
+Open PowerShell as Administrator and run:
+wsl 
+--
+install
+You should now see a prompt to restart your computer. If not, restart it manually.
+Upon restart, a PowerShell window will open and install Ubuntu. This may take up some time.
+You’ll see a prompt to create a username and password for your Ubuntu installation.
+Install and configure git
+sudo
+ apt-get
+ install
+ git
+git
+ config
+ --global
+ user.name
+ "Your Name"
+git
+ config
+ --global
+ user.email
+ "youremail@domain.com"
+Instal
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\495\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://docs.twenty.com/developers/contribute/style-guide
+---
+Style Guide - Twenty Documentation
+Documentation Index
+Fetch the complete documentation index at: 
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Twenty Documentation
+ home page
+Getting Started
+User Guide
+Developers
+Try Twenty
+Try Twenty
+Search...
+Navigation
+Contribute
+Style Guide
+Search...
+⌘
+K
+Overview
+Developers
+Apps
+Getting Started
+Tutorial
+Config
+Data
+Logic
+Layout
+Operations
+Translations
+API
+APIs
+Webhooks
+OAuth
+Self-Host
+Docker Compose
+Setup
+Upgrade guide
+Troubleshooting
+Contribute
+Local Setup
+Commands
+Style Guide
+English
+On this page
+React
+Functional components only
+Props
+No single-variable prop spreading
+State Management
+Jotai atoms for global state
+Avoid unnecessary re-renders
+TypeScript
+JavaScript
+Naming
+Styling
+Imports
+Folder Structure
+Contribute
+Style Guide
+Code conventions and best practices for contributing to Twenty.
+​
+React
+​
+Functional components only
+Always use TSX functional components with named exports.
+// ❌ Bad
+const
+ MyComponent
+ =
+ () 
+=>
+ {
+  return
+ <
+div
+>
+Hello World
+</
+div
+>
+;
+};
+export
+ default
+ MyComponent
+;
+// ✅ Good
+export
+ function
+ MyComponent
+() {
+  return
+ <
+div
+>
+Hello World
+</
+div
+>
+;
+};
+​
+Props
+Create a type named 
+{ComponentName}Props
+. Use destructuring. Don’t use 
+React.FC
+.
+type
+ MyComponentProps
+ =
+ {
+  name
+:
+ string
+;
+};
+export
+ const
+ MyComponent
+ =
+ ({ 
+name
+ }
+:
+ MyComponentProps
+) 
+=>
+ <
+div
+>
+Hello 
+{
+name
+}
+</
+div
+>
+;
+​
+No single-variable prop spreading
+// ❌ Bad
+const
+ MyComponent
+ =
+ (
+props
+:
+ MyComponentProps
+) 
+=>
+ <
+Other
+ {
+...
+props
+}
+ />
+;
+// ✅ Good
+const
+ MyComponent
+ =
+ ({ 
+prop1
+, 
+prop2
+ }
+:
+ MyComponentProps
+) 
+=>
+ <
+Other
+ {
+...
+{ 
+prop1
+, 
+prop2
+ }
+}
+ />
+;
+​
+State Management
+​
+Jotai atoms for global state
+import
+ { 
+createAtomState
+ } 
+from
+ '@/ui/utilities/state/jotai/utils/createAtomState'
+;
+import
+ { 
+useAtomState
+ } 
+from
+ '@/ui
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\496\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://docs.twenty.com/developers/self-host/capabilities/setup
+---
+Setup - Twenty Documentation
+Documentation Index
+Fetch the complete documentation index at: 
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Twenty Documentation
+ home page
+Getting Started
+User Guide
+Developers
+Try Twenty
+Try Twenty
+Search...
+Navigation
+Self-Host
+Setup
+Search...
+⌘
+K
+Overview
+Developers
+Apps
+Getting Started
+Tutorial
+Config
+Data
+Logic
+Layout
+Operations
+Translations
+API
+APIs
+Webhooks
+OAuth
+Self-Host
+Docker Compose
+Setup
+Upgrade guide
+Troubleshooting
+Contribute
+Local Setup
+Commands
+Style Guide
+English
+On this page
+Configuration Management
+1. Admin Panel Configuration (Default)
+Encryption keys
+2. Environment-Only Configuration
+Multi-Workspace Mode
+Single-Workspace Mode (Default)
+Enabling Multi-Workspace Mode
+DNS Configuration for Multi-Workspace
+Restricting Workspace Creation
+Gmail & Google Calendar Integration
+Create Google Cloud Project
+Configure OAuth
+Configure in Twenty
+If your app is in test mode
+Microsoft 365 Integration
+Create a project in Microsoft Azure
+Enable APIs
+Authorized redirect URIs
+Configure in Twenty
+Configure scopes
+If your app is in test mode
+Background Jobs for Calendar & Messaging
+Email Configuration
+S3 Storage
+Logic Functions & Code Interpreter
+Security Defaults
+Logic Functions - Available Drivers
+Logic Functions - Recommended Configuration
+Code Interpreter - Available Drivers
+Self-Host
+Setup
+​
+Configuration Management
+First time installing?
+ Follow the 
+Docker Compose installation guide
+ to get Twenty running, then return here for configuration.
+Twenty offers 
+two configuration modes
+ to suit different deployment needs:
+Admin panel access:
+ Only users with admin privileges (
+canAccessFullAdminPanel: true
+) can access the configuration interface.
+​
+1. Admin Panel Configuration (Default)
+IS_CONFIG_VARIABLES_IN_DB_ENABLED
+=
+true
+  # default
+Most configuration 
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\497\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://docs.twenty.com/developers/extend/api
+---
+APIs - Twenty Documentation
+Documentation Index
+Fetch the complete documentation index at: 
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Twenty Documentation
+ home page
+Getting Started
+User Guide
+Developers
+Try Twenty
+Try Twenty
+Search...
+Navigation
+API
+APIs
+Search...
+⌘
+K
+Overview
+Developers
+Apps
+Getting Started
+Tutorial
+Config
+Data
+Logic
+Layout
+Operations
+Translations
+API
+APIs
+Webhooks
+OAuth
+Self-Host
+Docker Compose
+Setup
+Upgrade guide
+Troubleshooting
+Contribute
+Local Setup
+Commands
+Style Guide
+English
+On this page
+Schema-per-tenant APIs
+Two APIs
+Base URLs
+Authentication
+Batch operations
+Rate limits
+API
+APIs
+REST and GraphQL APIs generated from your workspace schema.
+​
+Schema-per-tenant APIs
+There is no static API reference for Twenty. Each workspace has its own schema — when you add a custom object (say 
+Invoice
+), it immediately gets REST and GraphQL endpoints identical to built-in objects like 
+Company
+ or 
+Person
+. The API is generated from the schema, so endpoints use your object and field names directly — no opaque IDs.
+Your workspace-specific API documentation is available under 
+Settings → API & Webhooks
+ after creating an API key. It includes an interactive playground where you can execute real calls against your data.
+​
+Two APIs
+Core API
+ — 
+/rest/
+ and 
+/graphql/
+CRUD on records: People, Companies, Opportunities, your custom objects. Query, filter, traverse relations.
+Metadata API
+ — 
+/rest/metadata/
+ and 
+/metadata/
+Schema management: create/modify/delete objects, fields, and relations. This is how you programmatically change your data model.
+Both are available as REST and GraphQL. GraphQL adds batch upserts and the ability to traverse relations in a single query. Same underlying data either way.
+​
+Base URLs
+Environment
+Base URL
+Cloud
+https://api.twenty.com/
+Self-Hosted
+https://{your-domain}/
+​
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\498\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://docs.twenty.com/developers/extend/webhooks
+---
+Webhooks - Twenty Documentation
+Documentation Index
+Fetch the complete documentation index at: 
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Twenty Documentation
+ home page
+Getting Started
+User Guide
+Developers
+Try Twenty
+Try Twenty
+Search...
+Navigation
+API
+Webhooks
+Search...
+⌘
+K
+Overview
+Developers
+Apps
+Getting Started
+Tutorial
+Config
+Data
+Logic
+Layout
+Operations
+Translations
+API
+APIs
+Webhooks
+OAuth
+Self-Host
+Docker Compose
+Setup
+Upgrade guide
+Troubleshooting
+Contribute
+Local Setup
+Commands
+Style Guide
+English
+On this page
+Create a Webhook
+Manage Webhooks
+Events
+Payload Format
+Webhook Validation
+Headers
+Validation Steps
+Example (Node.js)
+Webhooks vs Workflows
+API
+Webhooks
+Get notified when records change — HTTP POST to your endpoint on every create, update, or delete.
+Twenty sends an HTTP POST to your URL whenever a record is created, updated, or deleted. All object types are covered, including custom objects.
+​
+Create a Webhook
+Go to 
+Settings → APIs & Webhooks → Webhooks
+Click 
++ Create webhook
+Enter your webhook URL (must be publicly accessible)
+Click 
+Save
+The webhook activates immediately and starts sending notifications.
+​
+Manage Webhooks
+Edit
+: Click the webhook → Update URL → 
+Save
+Delete
+: Click the webhook → 
+Delete
+ → Confirm
+​
+Events
+Twenty sends webhooks for these event types:
+Event
+Example
+Record Created
+person.created
+, 
+company.created
+, 
+note.created
+Record Updated
+person.updated
+, 
+company.updated
+, 
+opportunity.updated
+Record Deleted
+person.deleted
+, 
+company.deleted
+All event types are sent to your webhook URL. Event filtering may be added in future releases.
+​
+Payload Format
+Each webhook sends an HTTP POST with a JSON body:
+{
+  "event"
+: 
+"person.created"
+,
+  "data"
+: {
+    "id"
+: 
+"abc12345"
+,
+    "firstName"
+: 
+"Alice"
+,
+    "lastName"
+: 
+"Doe"
+,
+    "email"
+: 
+"alice@example.co
+--- C:/Users/MD ARSALAN/.gemini/antigravity/brain/84ed670d-cbe5-477a-9575-78df551ba049/.system_generated/steps\499\content.md ---
+Title: Live Content
+Description: Fetched live
+Source: https://docs.twenty.com/developers/extend/oauth
+---
+OAuth - Twenty Documentation
+Documentation Index
+Fetch the complete documentation index at: 
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Twenty Documentation
+ home page
+Getting Started
+User Guide
+Developers
+Try Twenty
+Try Twenty
+Search...
+Navigation
+API
+OAuth
+Search...
+⌘
+K
+Overview
+Developers
+Apps
+Getting Started
+Tutorial
+Config
+Data
+Logic
+Layout
+Operations
+Translations
+API
+APIs
+Webhooks
+OAuth
+Self-Host
+Docker Compose
+Setup
+Upgrade guide
+Troubleshooting
+Contribute
+Local Setup
+Commands
+Style Guide
+English
+On this page
+When to Use OAuth
+Register a Client
+Scopes
+Authorization Code Flow
+1. Redirect the user to authorize
+2. Handle the callback
+3. Exchange the code for tokens
+4. Use the access token
+5. Refresh when expired
+Client Credentials Flow
+Server Discovery
+API Endpoints Summary
+OAuth vs API Keys
+API
+OAuth
+Authorization code flow with PKCE and client credentials for server-to-server access.
+Twenty implements OAuth 2.0 with authorization code + PKCE for user-facing apps and client credentials for server-to-server access. Clients are registered dynamically via 
+RFC 7591
+ — no manual setup in a dashboard.
+​
+When to Use OAuth
+Scenario
+Auth Method
+Internal scripts, automation
+API Key
+External app acting on behalf of a user
+OAuth — Authorization Code
+Server-to-server, no user context
+OAuth — Client Credentials
+Twenty App with UI extensions
+Apps
+ (OAuth is handled automatically)
+​
+Register a Client
+Twenty supports 
+dynamic client registration
+ per 
+RFC 7591
+. No manual setup needed — register programmatically:
+POST
+ /oauth/register
+Content-Type:
+ application/json
+{
+  "client_name"
+:
+ "My Integration",
+  "redirect_uris"
+:
+ [
+"https://myapp.com/callback"
+],
+  "grant_types"
+:
+ [
+"authorization_code"
+],
+  "token_endpoint_auth_method"
+:
+ "client_secret_post"
+}
+Response:
+{
+  "client_id"
+: 
+"abc123"
+,
+  "client_secret
